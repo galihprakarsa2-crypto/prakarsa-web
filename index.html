@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRAKARSA SPORTS — Pendaftaran BINSIK</title>
+  <title>PRAKARSA SPORTS &amp; PRAKARSA WEAR</title>
   <style>
     body {
       margin: 0;
@@ -13,7 +13,7 @@
       padding: 20px;
     }
     .card {
-      max-width: 680px;
+      max-width: 780px;
       margin: 0 auto 18px;
       background: #1a1e23;
       border: 1px solid #2d343c;
@@ -41,21 +41,21 @@
     input, select, textarea, button {
       width: 100%;
       box-sizing: border-box;
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 10px;
       margin-top: 6px;
-      font-size: 15px;
+      font-size: 14px;
     }
     input, select, textarea {
       background: #111315;
       color: #fff;
       border: 1px solid #39414b;
     }
-    textarea { resize: vertical; min-height: 76px; }
+    textarea { resize: vertical; min-height: 70px; }
     button, .btn {
       display: inline-block;
-      margin-top: 16px;
-      padding: 12px 18px;
+      margin-top: 12px;
+      padding: 11px 16px;
       border-radius: 10px;
       background: #f5b942;
       color: #111315;
@@ -68,8 +68,32 @@
       background: #272e36;
       color: #f6f7f9;
       border: 1px solid #3d4752;
-      margin-left: 8px;
     }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .prod {
+      background: #121518;
+      border: 1px solid #2b323b;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .prod img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #1c2127;
+      margin-bottom: 10px;
+    }
+    .price { color: #f5b942; font-weight: 700; margin: 4px 0; }
+    .meta { color: #9fb0c2; font-size: 12px; }
     .status {
       margin-top: 14px;
       padding: 12px;
@@ -80,19 +104,73 @@
     }
     .ok { color: #7ee787; }
     .err { color: #ff7b72; }
+    .qris-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #121518;
+      border: 1px dashed #4a5562;
+    }
+    .qris-box img {
+      max-width: 240px;
+      width: 100%;
+      display: block;
+      margin: 10px auto;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <main class="card">
-    <span class="badge">Prakarsa Sports • Online</span>
-    <h1>Pendaftaran BINSIK</h1>
-    <p>Isi data diri di bawah untuk mendaftar program pembinaan fisik TNI, POLRI, Kedinasan, atau Conditioning.</p>
-    <a class="btn btn-sec" href="/owner.html" style="margin-left:0;">Buka Panel Owner</a>
+    <span class="badge">Prakarsa Sports &amp; Prakarsa Wear</span>
+    <h1>Portal Resmi @prakarsa.wear</h1>
+    <p>Katalog jersey &amp; perlengkapan olahraga (pembayaran QRIS) serta pendaftaran program BINSIK.</p>
+    <a class="btn btn-sec" href="/owner.html">Buka Panel Owner</a>
     <div class="status" id="status-box">Menghubungkan ke Firebase...</div>
   </main>
 
   <section class="card">
-    <h2>Form Pendaftaran Peserta</h2>
+    <h2>Katalog Prakarsa Wear</h2>
+    <p class="meta">Pilih produk untuk checkout via QRIS.</p>
+    <div class="grid" id="catalog-grid">
+      <div class="prod"><span class="meta">Memuat katalog...</span></div>
+    </div>
+
+    <div class="qris-box hidden" id="checkout-box">
+      <h2>Checkout QRIS</h2>
+      <p id="checkout-summary"></p>
+
+      <label for="order-size">Ukuran</label>
+      <select id="order-size">
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L" selected>L</option>
+        <option value="XL">XL</option>
+      </select>
+
+      <label for="order-qty">Jumlah</label>
+      <input id="order-qty" type="number" min="1" value="1" />
+
+      <label for="order-name">Nama Pembeli *</label>
+      <input id="order-name" type="text" required placeholder="Nama lengkap" />
+
+      <label for="order-wa">Nomor WhatsApp *</label>
+      <input id="order-wa" type="tel" required placeholder="08xxxxxxxxxx" />
+
+      <img id="qris-img" alt="Kode QRIS Prakarsa Wear" class="hidden" />
+      <p class="meta" id="qris-note">Scan QRIS lalu klik Kirim Pesanan untuk mencatat order ke sistem.</p>
+
+      <button id="submit-order-btn" type="button">Kirim Pesanan QRIS</button>
+      <button id="cancel-order-btn" class="btn-sec" type="button">Batal</button>
+      <div class="status" id="order-msg">Siap checkout.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Form Pendaftaran BINSIK</h2>
     <form id="binsik-form">
       <label for="nama">Nama Lengkap *</label>
       <input id="nama" type="text" required placeholder="Contoh: Budi Santoso" />
@@ -127,6 +205,7 @@
       getFirestore,
       collection,
       addDoc,
+      getDocs,
       doc,
       getDoc
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -141,6 +220,12 @@
     };
 
     const statusBox = document.getElementById("status-box");
+    const catalogGrid = document.getElementById("catalog-grid");
+    const checkoutBox = document.getElementById("checkout-box");
+    const checkoutSummary = document.getElementById("checkout-summary");
+    const qrisImg = document.getElementById("qris-img");
+    const qrisNote = document.getElementById("qris-note");
+    const orderMsg = document.getElementById("order-msg");
     const form = document.getElementById("binsik-form");
     const formMsg = document.getElementById("form-msg");
     const submitBtn = document.getElementById("submit-btn");
@@ -148,14 +233,118 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    try {
-      await getDoc(doc(db, "settings", "site"));
-      statusBox.textContent = "Firebase terhubung (" + firebaseConfig.projectId + ")";
-      statusBox.classList.add("ok");
-    } catch (err) {
-      statusBox.textContent = "Cek config/Firestore: " + (err?.message || err);
-      statusBox.classList.add("err");
+    let products = [];
+    let selectedProduct = null;
+    let qrisUrl = "";
+
+    const esc = (s = "") =>
+      String(s).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+
+    const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+    async function initPortal() {
+      try {
+        const siteSnap = await getDoc(doc(db, "settings", "site"));
+        if (siteSnap.exists()) {
+          qrisUrl = siteSnap.data().qrisUrl || "";
+        }
+        statusBox.textContent = "Firebase terhubung (" + firebaseConfig.projectId + ")";
+        statusBox.classList.add("ok");
+      } catch (err) {
+        statusBox.textContent = "Cek config/Firestore: " + (err?.message || err);
+        statusBox.classList.add("err");
+      }
+
+      try {
+        const snap = await getDocs(collection(db, "products"));
+        products = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (!products.length) {
+          catalogGrid.innerHTML = '<div class="prod"><span class="meta">Belum ada produk aktif. Tambahkan lewat Panel Owner.</span></div>';
+          return;
+        }
+        catalogGrid.innerHTML = products.map((p, i) => `
+          <article class="prod">
+            <div>
+              ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy" />` : ""}
+              <strong>${esc(p.name)}</strong>
+              <div class="price">${rupiah(p.price)}</div>
+              <div class="meta">${esc(p.category || "Sportswear")} • Stok: ${esc(p.stockStatus || "Tersedia")}</div>
+            </div>
+            <button type="button" class="buy-btn" data-idx="${i}" ${p.stockStatus === "Habis" ? "disabled" : ""}>
+              ${p.stockStatus === "Habis" ? "Stok Habis" : "Beli via QRIS"}
+            </button>
+          </article>
+        `).join("");
+      } catch (err) {
+        catalogGrid.innerHTML = `<div class="prod"><span class="err">Gagal memuat katalog: ${esc(err?.message || err)}</span></div>`;
+      }
     }
+
+    catalogGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".buy-btn");
+      if (!btn) return;
+      selectedProduct = products[Number(btn.dataset.idx)];
+      if (!selectedProduct) return;
+
+      checkoutSummary.textContent = `Produk: ${selectedProduct.name} (${rupiah(selectedProduct.price)})`;
+      if (qrisUrl) {
+        qrisImg.src = qrisUrl;
+        qrisImg.classList.remove("hidden");
+        qrisNote.textContent = "Scan QRIS di atas sesuai total belanja, lalu klik Kirim Pesanan QRIS.";
+      } else {
+        qrisImg.classList.add("hidden");
+        qrisNote.textContent = "Gambar QRIS belum diatur di Panel Owner (settings/site.qrisUrl). Pesanan tetap bisa dicatat.";
+      }
+      orderMsg.textContent = "Siap checkout.";
+      checkoutBox.classList.remove("hidden");
+      checkoutBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("cancel-order-btn").addEventListener("click", () => {
+      selectedProduct = null;
+      checkoutBox.classList.add("hidden");
+    });
+
+    document.getElementById("submit-order-btn").addEventListener("click", async () => {
+      if (!selectedProduct) return;
+      const buyerName = document.getElementById("order-name").value.trim();
+      const buyerWa = document.getElementById("order-wa").value.trim();
+      const size = document.getElementById("order-size").value;
+      const qty = Math.max(1, Number(document.getElementById("order-qty").value || 1));
+
+      if (!buyerName || !buyerWa) {
+        orderMsg.className = "status err";
+        orderMsg.textContent = "Nama pembeli dan nomor WhatsApp wajib diisi.";
+        return;
+      }
+
+      const total = Number(selectedProduct.price || 0) * qty;
+      orderMsg.className = "status";
+      orderMsg.textContent = "Menyimpan pesanan QRIS...";
+
+      try {
+        await addDoc(collection(db, "orders"), {
+          productId: selectedProduct.id,
+          productName: selectedProduct.name,
+          unitPrice: Number(selectedProduct.price || 0),
+          size,
+          qty,
+          total,
+          buyerName,
+          buyerWa,
+          paymentMethod: "QRIS",
+          status: "Menunggu Konfirmasi",
+          createdAt: new Date().toISOString()
+        });
+        orderMsg.className = "status ok";
+        orderMsg.textContent = `Pesanan tercatat (${qty}x ${selectedProduct.name}, Total ${rupiah(total)}). Silakan konfirmasi bukti QRIS ke WhatsApp owner.`;
+      } catch (err) {
+        orderMsg.className = "status err";
+        orderMsg.textContent = "Gagal mencatat pesanan: " + (err?.message || err);
+      }
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -185,6 +374,8 @@
         submitBtn.textContent = "Kirim Pendaftaran";
       }
     });
+
+    initPortal();
   </script>
 </body>
 </html>
