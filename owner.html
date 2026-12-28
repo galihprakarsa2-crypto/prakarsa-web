@@ -8,18 +8,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --white:#fff; --paper:#f7f8fa; --black:#111317; --muted:#586270; --gold:#d99b16; --line:#e3e7ee; }
+    :root { --white:#fff; --paper:#f6f7f9; --black:#101216; --muted:#5c6675; --gold:#d9a024; --line:#e4e8ef; }
     * { box-sizing: border-box; }
     body { margin:0; font-family:"Poppins",system-ui,sans-serif; color:var(--black); background:var(--paper); padding:18px 14px 60px; }
     .wrap { max-width:1060px; margin:0 auto; }
-    .card { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:20px; margin-bottom:16px; box-shadow:0 8px 24px rgba(17,19,23,0.05); }
+    .card { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:20px; margin-bottom:16px; box-shadow:0 8px 24px rgba(16,18,22,0.05); }
     h1,h2 { font-family:"Jost",sans-serif; margin:0 0 8px; }
     h2 { font-size:23px; border-left:3px solid var(--gold); padding-left:10px; }
     label { display:block; font-size:12px; font-weight:600; margin-top:10px; color:var(--muted); }
     input,select,textarea,button { width:100%; padding:10px 12px; border-radius:10px; font-family:"Poppins",sans-serif; font-size:13px; }
     input,select,textarea { margin-top:4px; border:1px solid #cfd6e0; background:#fff; color:var(--black); }
     textarea { min-height:96px; resize:vertical; }
-    button { margin-top:10px; border:none; font-weight:700; cursor:pointer; background:linear-gradient(90deg,var(--gold),#f3c44d); color:var(--black); }
+    button { margin-top:10px; border:none; font-weight:700; cursor:pointer; background:linear-gradient(90deg,var(--gold),#f3ca66); color:var(--black); }
     .btn-dark { background:var(--black); color:#fff; }
     .btn-ghost { background:#fff; color:var(--black); border:1px solid #cfd6e0; }
     .btn-danger { background:#fee2e2; color:#991b1b; border:1px solid #fecaca; }
@@ -62,14 +62,14 @@
       </section>
 
       <section class="card">
-        <h2>1. Edit Beranda, Logo &amp; QRIS (Galeri)</h2>
+        <h2>1. Edit Beranda, Logo &amp; QRIS Milik Anda (Galeri)</h2>
         <div class="grid-2">
           <div><label>Nama Brand</label><input id="s-brand" placeholder="PRAKARSA SPORTS" /></div>
           <div><label>Tagline</label><input id="s-tagline" placeholder="Bimbingan Fisik & Official Sportswear" /></div>
           <div><label>Judul Utama (Hero)</label><input id="s-title" placeholder="PRAKARSA SPORTS & WEAR" /></div>
           <div><label>Lottie JSON URL (Opsional)</label><input id="s-lottie" type="url" placeholder="https://assets..." /></div>
           <div><label>Upload Logo dari Galeri</label><input id="s-logo-file" type="file" accept="image/*" /></div>
-          <div><label>Upload QRIS dari Galeri</label><input id="s-qris-file" type="file" accept="image/*" /></div>
+          <div><label>Upload QRIS Anda dari Galeri</label><input id="s-qris-file" type="file" accept="image/*" /></div>
           <div><label>Cloudinary Cloud Name (Opsional)</label><input id="s-cloud" placeholder="demo" /></div>
           <div><label>Cloudinary Upload Preset (Opsional)</label><input id="s-preset" placeholder="unsigned_preset" /></div>
         </div>
@@ -147,7 +147,7 @@
   </div>
 
   <script>
-    const OWNER_PIN = "2026";
+    const OWNER_PIN = "2026"; // Ganti sebelum rilis publik
     document.getElementById("login-btn").addEventListener("click", () => {
       if (document.getElementById("pin-input").value.trim() === OWNER_PIN) {
         document.getElementById("login-box").classList.add("hidden");
