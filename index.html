@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRAKARSA SPORTS &amp; PRAKARSA WEAR</title>
+  <title>PRAKARSA SPORTS — Pendaftaran BINSIK</title>
   <style>
     body {
       margin: 0;
       font-family: system-ui, -apple-system, sans-serif;
       background: #111315;
       color: #f6f7f9;
-      padding: 24px;
+      padding: 20px;
     }
     .card {
       max-width: 680px;
-      margin: 0 auto;
+      margin: 0 auto 18px;
       background: #1a1e23;
       border: 1px solid #2d343c;
       border-radius: 14px;
-      padding: 24px;
+      padding: 22px;
     }
     .badge {
       display: inline-block;
@@ -28,9 +28,31 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    h1 { margin: 10px 0 8px; font-size: 26px; }
-    p { color: #c7ced6; line-height: 1.6; }
-    .btn {
+    h1 { margin: 10px 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 19px; color: #f5b942; }
+    p { color: #c7ced6; line-height: 1.5; margin: 6px 0; }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #cfd6de;
+      font-weight: 600;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 6px;
+      font-size: 15px;
+    }
+    input, select, textarea {
+      background: #111315;
+      color: #fff;
+      border: 1px solid #39414b;
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    button, .btn {
       display: inline-block;
       margin-top: 16px;
       padding: 12px 18px;
@@ -39,29 +61,75 @@
       color: #111315;
       font-weight: 700;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-sec {
+      background: #272e36;
+      color: #f6f7f9;
+      border: 1px solid #3d4752;
+      margin-left: 8px;
     }
     .status {
-      margin-top: 20px;
+      margin-top: 14px;
       padding: 12px;
       border-radius: 10px;
       background: #121518;
       font-size: 13px;
       color: #9fb0c2;
     }
+    .ok { color: #7ee787; }
+    .err { color: #ff7b72; }
   </style>
 </head>
 <body>
   <main class="card">
-    <span class="badge">Prakarsa Web • Online</span>
-    <h1>Prakarsa Sports &amp; Prakarsa Wear</h1>
-    <p>Halaman publik sudah aktif. Berikutnya kita sambungkan konfigurasi Firebase (<code>prakarsa-web</code>), katalog, form BINSIK, dan pembayaran QRIS.</p>
-    <a class="btn" href="/owner.html">Buka Panel Owner</a>
-    <div class="status" id="status-box">Menunggu konfigurasi Firebase...</div>
+    <span class="badge">Prakarsa Sports • Online</span>
+    <h1>Pendaftaran BINSIK</h1>
+    <p>Isi data diri di bawah untuk mendaftar program pembinaan fisik TNI, POLRI, Kedinasan, atau Conditioning.</p>
+    <a class="btn btn-sec" href="/owner.html" style="margin-left:0;">Buka Panel Owner</a>
+    <div class="status" id="status-box">Menghubungkan ke Firebase...</div>
   </main>
+
+  <section class="card">
+    <h2>Form Pendaftaran Peserta</h2>
+    <form id="binsik-form">
+      <label for="nama">Nama Lengkap *</label>
+      <input id="nama" type="text" required placeholder="Contoh: Budi Santoso" />
+
+      <label for="wa">Nomor WhatsApp *</label>
+      <input id="wa" type="tel" required placeholder="Contoh: 081234567890" />
+
+      <label for="program">Pilihan Program *</label>
+      <select id="program" required>
+        <option value="">-- Pilih Program --</option>
+        <option value="TNI">TNI (AD / AL / AU)</option>
+        <option value="POLRI">POLRI (Akpol / Bintara / Tamtama)</option>
+        <option value="Kedinasan">Kedinasan (IPDN / STTD / STAN / dll)</option>
+        <option value="CPNS / Taruna">CPNS / Taruna Nusantara</option>
+        <option value="Conditioning / Atlet">Conditioning Fisik / Atlet</option>
+      </select>
+
+      <label for="domisili">Asal / Domisili *</label>
+      <input id="domisili" type="text" required placeholder="Contoh: Bandar Lampung" />
+
+      <label for="catatan">Catatan / Target (Opsional)</label>
+      <textarea id="catatan" placeholder="Misal: Fokus lari 12 menit, pull up, atau renang gaya dada"></textarea>
+
+      <button id="submit-btn" type="submit">Kirim Pendaftaran</button>
+    </form>
+    <div class="status" id="form-msg">Belum ada pengiriman.</div>
+  </section>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDHdV-u5Y8SVONyGnwGrNODyFamIL3",
@@ -72,18 +140,51 @@
       appId: "1:1008057422704:web:bca7d3c1863c2d08"
     };
 
-    const box = document.getElementById("status-box");
+    const statusBox = document.getElementById("status-box");
+    const form = document.getElementById("binsik-form");
+    const formMsg = document.getElementById("form-msg");
+    const submitBtn = document.getElementById("submit-btn");
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
     try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
       await getDoc(doc(db, "settings", "site"));
-      box.textContent = "Firebase terhubung (" + firebaseConfig.projectId + ")";
+      statusBox.textContent = "Firebase terhubung (" + firebaseConfig.projectId + ")";
+      statusBox.classList.add("ok");
     } catch (err) {
-      box.textContent = "Cek config/Firestore: " + (err?.message || err);
+      statusBox.textContent = "Cek config/Firestore: " + (err?.message || err);
+      statusBox.classList.add("err");
     }
-  </script>
 
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Menyimpan...";
+      formMsg.className = "status";
+      formMsg.textContent = "Mengirim data pendaftaran...";
+
+      try {
+        await addDoc(collection(db, "binsik_registrations"), {
+          nama: document.getElementById("nama").value.trim(),
+          wa: document.getElementById("wa").value.trim(),
+          program: document.getElementById("program").value,
+          domisili: document.getElementById("domisili").value.trim(),
+          catatan: document.getElementById("catatan").value.trim(),
+          status: "Baru",
+          createdAt: new Date().toISOString()
+        });
+        form.reset();
+        formMsg.className = "status ok";
+        formMsg.textContent = "Pendaftaran berhasil terkirim! Tim Prakarsa Sports akan segera menghubungi via WhatsApp.";
+      } catch (err) {
+        formMsg.className = "status err";
+        formMsg.textContent = "Gagal mengirim: " + (err?.message || err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim Pendaftaran";
+      }
+    });
+  </script>
 </body>
 </html>
-
