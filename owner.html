@@ -13,7 +13,7 @@
       padding: 24px;
     }
     .card {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       background: #1a1e23;
       border: 1px solid #2d343c;
@@ -40,8 +40,14 @@
       border: none;
       cursor: pointer;
     }
+    .btn-sec {
+      background: #272e36;
+      color: #f6f7f9;
+      border: 1px solid #3d4752;
+    }
     .hidden { display: none; }
-    .msg { margin-top: 12px; color: #f5b942; font-size: 14px; }
+    .msg { margin-top: 12px; color: #f5b942; font-size: 14px; word-break: break-word; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     a { color: #9ec5ff; }
   </style>
 </head>
@@ -57,8 +63,14 @@
 
     <section id="panel-box" class="hidden">
       <h2>Dashboard Owner</h2>
-      <p>Status: Terbuka (Project: <strong>prakarsa-web</strong>).</p>
-      <p>Langkah berikutnya: simpan <code>firebaseConfig</code> lengkap, lalu ganti PIN awal dari <code>2026</code>.</p>
+      <p>Project: <strong>prakarsa-web</strong></p>
+
+      <div class="row">
+        <button id="test-write-btn" type="button">Tes Tulis &amp; Baca</button>
+        <button id="test-delete-btn" class="btn-sec" type="button">Hapus Tes</button>
+      </div>
+
+      <div class="msg" id="db-msg">Siap menguji Firestore.</div>
       <p><a href="/">Kembali ke Halaman Publik</a></p>
     </section>
   </main>
@@ -78,6 +90,54 @@
       }
     });
   </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDHdV-u5Y8SVONyGnwGrNODyFamIL3",
+      authDomain: "prakarsa-web.firebaseapp.com",
+      projectId: "prakarsa-web",
+      storageBucket: "prakarsa-web.firebasestorage.app",
+      messagingSenderId: "1008057422704",
+      appId: "1:1008057422704:web:bca7d3c1863c2d08"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const testRef = doc(db, "settings", "site");
+    const dbMsg = document.getElementById("db-msg");
+
+    document.getElementById("test-write-btn").addEventListener("click", async () => {
+      dbMsg.textContent = "Menguji tulis & baca...";
+      try {
+        await setDoc(testRef, {
+          brand: "PRAKARSA SPORTS & PRAKARSA WEAR",
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        const snap = await getDoc(testRef);
+        dbMsg.textContent = "Sukses: " + JSON.stringify(snap.data());
+      } catch (err) {
+        dbMsg.textContent = "Gagal: " + (err?.message || err);
+      }
+    });
+
+    document.getElementById("test-delete-btn").addEventListener("click", async () => {
+      dbMsg.textContent = "Menghapus dokumen tes...";
+      try {
+        await deleteDoc(testRef);
+        dbMsg.textContent = "Dokumen tes settings/site terhapus.";
+      } catch (err) {
+        dbMsg.textContent = "Gagal hapus: " + (err?.message || err);
+      }
+    });
+  </script>
 </body>
 </html>
-
