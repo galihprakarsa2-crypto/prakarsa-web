@@ -60,12 +60,30 @@
   </main>
 
   <script type="module">
-    const defaultFirebaseConfig = {
-      projectId: "prakarsa-web"
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDHdV-u5Y8SVONyGnwGrNODyFamIL3",
+      authDomain: "prakarsa-web.firebaseapp.com",
+      projectId: "prakarsa-web",
+      storageBucket: "prakarsa-web.firebasestorage.app",
+      messagingSenderId: "1008057422704",
+      appId: "1:1008057422704:web:bca7d3c1863c2d08"
     };
+
     const box = document.getElementById("status-box");
-    box.textContent = "Project ID terpasang: " + defaultFirebaseConfig.projectId + " (siap dihubungkan ke Firestore)";
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      await getDoc(doc(db, "settings", "site"));
+      box.textContent = "Firebase terhubung (" + firebaseConfig.projectId + ")";
+    } catch (err) {
+      box.textContent = "Cek config/Firestore: " + (err?.message || err);
+    }
   </script>
+
 </body>
 </html>
 
