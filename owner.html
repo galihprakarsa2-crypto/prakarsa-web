@@ -1,1 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Panel — Prakarsa Web</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #111315;
+      color: #f6f7f9;
+      padding: 24px;
+    }
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #1a1e23;
+      border: 1px solid #2d343c;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+    input {
+      background: #111315;
+      color: #fff;
+      border: 1px solid #39414b;
+    }
+    button {
+      background: #f5b942;
+      color: #111315;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    .msg { margin-top: 12px; color: #f5b942; font-size: 14px; }
+    a { color: #9ec5ff; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section id="login-box">
+      <h2>Login Owner</h2>
+      <p>Masukkan PIN awal untuk membuka panel <strong>prakarsa-web</strong>.</p>
+      <input id="pin-input" type="password" inputmode="numeric" placeholder="Masukkan PIN" />
+      <button id="login-btn" type="button">Masuk</button>
+      <div class="msg" id="login-msg"></div>
+    </section>
+
+    <section id="panel-box" class="hidden">
+      <h2>Dashboard Owner</h2>
+      <p>Status: Terbuka (Project: <strong>prakarsa-web</strong>).</p>
+      <p>Langkah berikutnya: simpan <code>firebaseConfig</code> lengkap, lalu ganti PIN awal dari <code>2026</code>.</p>
+      <p><a href="/">Kembali ke Halaman Publik</a></p>
+    </section>
+  </main>
+
+  <script>
+    const OWNER_PIN = "2026";
+    const loginBtn = document.getElementById("login-btn");
+    const pinInput = document.getElementById("pin-input");
+    const loginMsg = document.getElementById("login-msg");
+
+    loginBtn.addEventListener("click", () => {
+      if (pinInput.value.trim() === OWNER_PIN) {
+        document.getElementById("login-box").classList.add("hidden");
+        document.getElementById("panel-box").classList.remove("hidden");
+      } else {
+        loginMsg.textContent = "PIN salah. Coba lagi.";
+      }
+    });
+  </script>
+</body>
+</html>
 
