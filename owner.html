@@ -8,46 +8,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --white: #ffffff;
-      --paper: #f8f9fb;
-      --ink: #14171c;
-      --muted: #5b6573;
-      --gold: #d99b16;
-      --orange: #f97316;
-      --line: #e4e8ee;
-    }
+    :root { --white:#fff; --paper:#f7f8fa; --black:#111317; --muted:#586270; --gold:#d99b16; --line:#e3e7ee; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Poppins", system-ui, sans-serif; color: var(--ink); background: var(--paper); padding: 18px 14px 60px; }
-    .wrap { max-width: 1060px; margin: 0 auto; }
-    .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(20, 23, 28, 0.05); }
-    h1, h2 { font-family: "Jost", sans-serif; margin: 0 0 8px; }
-    h2 { font-size: 23px; border-left: 3px solid var(--orange); padding-left: 10px; }
-    label { display: block; font-size: 12px; font-weight: 600; margin-top: 10px; color: var(--muted); }
-    input, select, textarea, button { width: 100%; padding: 10px 12px; border-radius: 10px; font-family: "Poppins", sans-serif; font-size: 13px; }
-    input, select, textarea { margin-top: 4px; border: 1px solid #cfd6e0; background: #fff; color: var(--ink); }
-    textarea { min-height: 96px; resize: vertical; }
-    button { margin-top: 10px; border: none; font-weight: 700; cursor: pointer; background: linear-gradient(90deg, var(--gold), var(--orange)); color: #14171c; }
-    .btn-dark { background: var(--ink); color: #fff; }
-    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid #cfd6e0; }
-    .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .toolbar button { width: auto; margin-top: 0; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 680px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-    th { background: #14171c; color: #fff; }
-    .msg { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--orange); word-break: break-word; }
-    .hidden { display: none; }
-    @media print { #login-box, button, textarea, input, select { display: none !important; } }
+    body { margin:0; font-family:"Poppins",system-ui,sans-serif; color:var(--black); background:var(--paper); padding:18px 14px 60px; }
+    .wrap { max-width:1060px; margin:0 auto; }
+    .card { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:20px; margin-bottom:16px; box-shadow:0 8px 24px rgba(17,19,23,0.05); }
+    h1,h2 { font-family:"Jost",sans-serif; margin:0 0 8px; }
+    h2 { font-size:23px; border-left:3px solid var(--gold); padding-left:10px; }
+    label { display:block; font-size:12px; font-weight:600; margin-top:10px; color:var(--muted); }
+    input,select,textarea,button { width:100%; padding:10px 12px; border-radius:10px; font-family:"Poppins",sans-serif; font-size:13px; }
+    input,select,textarea { margin-top:4px; border:1px solid #cfd6e0; background:#fff; color:var(--black); }
+    textarea { min-height:96px; resize:vertical; }
+    button { margin-top:10px; border:none; font-weight:700; cursor:pointer; background:linear-gradient(90deg,var(--gold),#f3c44d); color:var(--black); }
+    .btn-dark { background:var(--black); color:#fff; }
+    .btn-ghost { background:#fff; color:var(--black); border:1px solid #cfd6e0; }
+    .btn-danger { background:#fee2e2; color:#991b1b; border:1px solid #fecaca; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .toolbar button { width:auto; margin-top:0; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin-top:12px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; min-width:680px; }
+    th,td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:var(--black); color:var(--gold); }
+    .msg { margin-top:10px; font-size:13px; font-weight:600; color:var(--gold); word-break:break-word; }
+    .hidden { display:none; }
+    @media print { #login-box,button,textarea,input,select { display:none!important; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <section class="card" id="login-box">
       <h2>Login Owner — Prakarsa Web</h2>
-      <p style="color:var(--muted);font-size:13px;">Masukkan PIN owner untuk mengedit <code>index.html</code>, Alumni, Instansi, Store QRIS, dan data BINSIK.</p>
+      <p style="color:var(--muted);font-size:13px;">Masukkan PIN owner untuk mengedit <code>index.html</code> secara realtime.</p>
       <input id="pin-input" type="password" inputmode="numeric" placeholder="Masukkan PIN" />
       <button id="login-btn" type="button">Masuk Panel Owner</button>
       <div class="msg" id="login-msg"></div>
@@ -58,28 +50,26 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
             <h1>Dashboard Owner</h1>
-            <div style="font-size:12px;color:var(--muted);">Project: <strong>prakarsa-web</strong> • <a href="/">Lihat Web Publik</a></div>
+            <div style="font-size:12px;color:var(--muted);">Project: <strong>prakarsa-web</strong> • Realtime sinkron ke <code>index.html</code></div>
           </div>
           <div class="toolbar">
-            <button type="button" id="reload-all">Muat Ulang Semua</button>
             <button type="button" class="btn-ghost" id="export-csv">Save CSV BINSIK</button>
             <button type="button" class="btn-ghost" id="export-json">Save JSON BINSIK</button>
             <button type="button" class="btn-dark" onclick="window.print()">Cetak / PDF</button>
           </div>
         </div>
-        <div class="msg" id="owner-msg">Siap memuat data.</div>
+        <div class="msg" id="owner-msg">Realtime aktif.</div>
       </section>
 
-      <!-- 1. Beranda, QRIS, Lottie & Cloudinary -->
       <section class="card">
-        <h2>1. Edit Beranda, QRIS &amp; Upload Galeri (settings/site)</h2>
+        <h2>1. Edit Beranda, Logo &amp; QRIS (Galeri)</h2>
         <div class="grid-2">
           <div><label>Nama Brand</label><input id="s-brand" placeholder="PRAKARSA SPORTS" /></div>
           <div><label>Tagline</label><input id="s-tagline" placeholder="Bimbingan Fisik & Official Sportswear" /></div>
           <div><label>Judul Utama (Hero)</label><input id="s-title" placeholder="PRAKARSA SPORTS & WEAR" /></div>
-          <div><label>Logo URL (HTTPS)</label><input id="s-logo" type="url" placeholder="https://..." /></div>
-          <div><label>QRIS URL (HTTPS)</label><input id="s-qris" type="url" placeholder="https://..." /></div>
           <div><label>Lottie JSON URL (Opsional)</label><input id="s-lottie" type="url" placeholder="https://assets..." /></div>
+          <div><label>Upload Logo dari Galeri</label><input id="s-logo-file" type="file" accept="image/*" /></div>
+          <div><label>Upload QRIS dari Galeri</label><input id="s-qris-file" type="file" accept="image/*" /></div>
           <div><label>Cloudinary Cloud Name (Opsional)</label><input id="s-cloud" placeholder="demo" /></div>
           <div><label>Cloudinary Upload Preset (Opsional)</label><input id="s-preset" placeholder="unsigned_preset" /></div>
         </div>
@@ -87,9 +77,9 @@
         <input id="s-desc" placeholder="Deskripsi singkat..." />
         <label>7 Alasan Join Prakarsa Sports (1 baris = 1 alasan)</label>
         <textarea id="s-reasons"></textarea>
-        <button type="button" id="save-site">Simpan Pengaturan Beranda</button>
+        <button type="button" id="save-site">Simpan &amp; Terapkan Realtime</button>
 
-        <h3 style="margin-top:18px;font-family:'Jost',sans-serif;">Daftar Instansi Alumni</h3>
+        <h3 style="margin-top:18px;font-family:'Jost',sans-serif;">Kelola Instansi Alumni</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
           <input id="new-inst" placeholder="Contoh: POLTEKIM" style="max-width:260px;margin:0;" />
           <button type="button" id="add-inst" style="width:auto;margin:0;">+ Instansi</button>
@@ -97,9 +87,8 @@
         <div id="inst-chips" class="toolbar"></div>
       </section>
 
-      <!-- 2. Program Latihan -->
       <section class="card">
-        <h2>2. Kelola Program Latihan (programs)</h2>
+        <h2>2. Kelola Program Latihan</h2>
         <form id="prog-form" class="grid-2">
           <div>
             <label>Kategori</label>
@@ -115,61 +104,55 @@
         <div class="table-wrap"><table><thead><tr><th>Kategori</th><th>Paket</th><th>Detail</th><th>Aksi</th></tr></thead><tbody id="prog-tbody"></tbody></table></div>
       </section>
 
-      <!-- 3. Alumni -->
       <section class="card">
-        <h2>3. Kelola Alumni (alumni)</h2>
+        <h2>3. Kelola Alumni (Upload Galeri)</h2>
         <form id="alumni-form" class="grid-2">
           <div><label>Nama Lengkap</label><input id="a-name" required placeholder="Nama Alumni" /></div>
           <div><label>Instansi</label><input id="a-inst" required placeholder="IPDN / STAN / STMKG / STTD" /></div>
           <div><label>Tahun Lulus</label><input id="a-year" required placeholder="2026" /></div>
-          <div><label>Upload Foto dari Galeri</label><input id="a-file" type="file" accept="image/*" /></div>
-          <div style="grid-column:1/-1;"><label>Atau URL Foto (HTTPS)</label><input id="a-photo" type="url" placeholder="https://..." /></div>
-          <div style="grid-column:1/-1;"><button type="submit">Tambah Alumni</button></div>
+          <div><label>Upload Foto dari Galeri *</label><input id="a-file" type="file" accept="image/*" required /></div>
+          <div style="grid-column:1/-1;"><button type="submit">Upload &amp; Tambah Alumni</button></div>
         </form>
         <div class="table-wrap"><table><thead><tr><th>Nama</th><th>Instansi</th><th>Tahun</th><th>Aksi</th></tr></thead><tbody id="alumni-tbody"></tbody></table></div>
       </section>
 
-      <!-- 4. Produk Store -->
       <section class="card">
-        <h2>4. Kelola Produk @prakarsa.wear (products)</h2>
+        <h2>4. Kelola Produk @prakarsa.wear (Upload Galeri)</h2>
         <form id="prod-form" class="grid-2">
           <div><label>Nama Produk</label><input id="pr-name" required placeholder="Jersey Running" /></div>
           <div><label>Harga (Rp)</label><input id="pr-price" type="number" min="0" required placeholder="145000" /></div>
           <div><label>Jenis / Kategori Produk</label><input id="pr-cat" placeholder="Jersey" /></div>
           <div><label>Badge Promo</label><input id="pr-badge" placeholder="NEW / DISKON 15%" /></div>
-          <div><label>Upload Foto dari Galeri</label><input id="pr-file" type="file" accept="image/*" /></div>
-          <div><label>Atau URL Foto (HTTPS)</label><input id="pr-img" type="url" placeholder="https://..." /></div>
+          <div><label>Upload Foto dari Galeri *</label><input id="pr-file" type="file" accept="image/*" required /></div>
           <div>
             <label>Stok</label>
             <select id="pr-stock"><option value="Tersedia">Tersedia</option><option value="Habis">Habis</option></select>
           </div>
-          <div><label>Deskripsi Produk</label><input id="pr-desc" placeholder="Bahan dry-fit ringan..." /></div>
-          <div style="grid-column:1/-1;"><button type="submit">Tambah Produk</button></div>
+          <div style="grid-column:1/-1;"><label>Deskripsi Produk</label><input id="pr-desc" placeholder="Bahan dry-fit ringan..." /></div>
+          <div style="grid-column:1/-1;"><button type="submit">Upload &amp; Tambah Produk</button></div>
         </form>
         <div class="table-wrap"><table><thead><tr><th>Produk</th><th>Harga</th><th>Badge</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="prod-tbody"></tbody></table></div>
       </section>
 
-      <!-- 5. Pesanan QRIS -->
       <section class="card">
-        <h2>5. Pesanan QRIS (orders)</h2>
+        <h2>5. Pesanan QRIS</h2>
         <div class="table-wrap"><table><thead><tr><th>Pembeli</th><th>WA</th><th>Item</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="order-tbody"></tbody></table></div>
       </section>
 
-      <!-- 6. Pendaftar BINSIK -->
       <section class="card">
-        <h2>6. Pendaftar BINSIK (binsik_registrations)</h2>
+        <h2>6. Pendaftar BINSIK</h2>
         <div class="table-wrap"><table><thead><tr><th>Nama &amp; TTL</th><th>Sekolah / HP</th><th>Paket &amp; Jersey</th><th>Ortu &amp; Foto</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="binsik-tbody"></tbody></table></div>
       </section>
     </div>
   </div>
 
   <script>
-    const OWNER_PIN = "2026"; // Ganti sebelum rilis publik
+    const OWNER_PIN = "2026";
     document.getElementById("login-btn").addEventListener("click", () => {
       if (document.getElementById("pin-input").value.trim() === OWNER_PIN) {
         document.getElementById("login-box").classList.add("hidden");
         document.getElementById("owner-panel").classList.remove("hidden");
-        window.loadAllOwner?.();
+        window.startOwnerRealtime?.();
       } else {
         document.getElementById("login-msg").textContent = "PIN salah.";
       }
@@ -179,7 +162,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
-      getFirestore, collection, getDocs, addDoc, doc, getDoc, setDoc, updateDoc, deleteDoc, query, orderBy
+      getFirestore, collection, addDoc, doc, setDoc, updateDoc, deleteDoc, onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -196,31 +179,35 @@
     const siteRef = doc(db, "settings", "site");
     const msg = document.getElementById("owner-msg");
 
+    let currentSite = {};
     let instansiList = ["IPDN", "STAN", "STMKG", "STTD"];
     let binsikRows = [];
+    let started = false;
 
     const esc = (s = "") => String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
-    async function uploadImageSmart(file, fallbackUrl = "") {
-      if (!file) return fallbackUrl;
+    async function uploadImageGuaranteed(file) {
+      if (!file) return "";
       const cloudName = document.getElementById("s-cloud").value.trim();
       const preset = document.getElementById("s-preset").value.trim();
       if (cloudName && preset) {
-        const fd = new FormData();
-        fd.append("file", file);
-        fd.append("upload_preset", preset);
-        const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`, { method: "POST", body: fd });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.secure_url) return data.secure_url;
-        }
+        try {
+          const fd = new FormData();
+          fd.append("file", file);
+          fd.append("upload_preset", preset);
+          const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`, { method: "POST", body: fd });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.secure_url) return data.secure_url;
+          }
+        } catch {}
       }
-      return await new Promise((resolve) => {
+      return await new Promise((resolve, reject) => {
         const img = new Image();
         const url = URL.createObjectURL(file);
         img.onload = () => {
-          const maxW = 720;
+          const maxW = 680;
           const scale = Math.min(1, maxW / img.width);
           const canvas = document.createElement("canvas");
           canvas.width = Math.round(img.width * scale);
@@ -229,7 +216,7 @@
           URL.revokeObjectURL(url);
           resolve(canvas.toDataURL("image/jpeg", 0.72));
         };
-        img.onerror = () => { URL.revokeObjectURL(url); resolve(fallbackUrl); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Gagal membaca gambar galeri.")); };
         img.src = url;
       });
     }
@@ -240,114 +227,108 @@
       `).join("");
     }
 
-    async function loadSite() {
-      const snap = await getDoc(siteRef);
-      if (!snap.exists()) { renderInstChips(); return; }
-      const d = snap.data();
-      document.getElementById("s-brand").value = d.brandName || "";
-      document.getElementById("s-tagline").value = d.tagline || "";
-      document.getElementById("s-title").value = d.heroTitle || "";
-      document.getElementById("s-logo").value = d.logoUrl || "";
-      document.getElementById("s-qris").value = d.qrisUrl || "";
-      document.getElementById("s-lottie").value = d.lottieUrl || "";
-      document.getElementById("s-cloud").value = d.cloudinaryCloud || "";
-      document.getElementById("s-preset").value = d.cloudinaryPreset || "";
-      document.getElementById("s-desc").value = d.heroDesc || "";
-      document.getElementById("s-reasons").value = (d.reasons || []).join("\n");
-      if (Array.isArray(d.instansiList) && d.instansiList.length) instansiList = d.instansiList;
-      renderInstChips();
-    }
-
-    async function saveSite() {
+    async function saveSite(logoUrlOverride, qrisUrlOverride) {
+      msg.textContent = "Menyimpan realtime...";
       const reasons = document.getElementById("s-reasons").value.split("\n").map((x) => x.trim()).filter(Boolean);
+      const logoUrl = logoUrlOverride || currentSite.logoUrl || "";
+      const qrisUrl = qrisUrlOverride || currentSite.qrisUrl || "";
       await setDoc(siteRef, {
         brandName: document.getElementById("s-brand").value.trim(),
         tagline: document.getElementById("s-tagline").value.trim(),
         heroTitle: document.getElementById("s-title").value.trim(),
-        logoUrl: document.getElementById("s-logo").value.trim(),
-        qrisUrl: document.getElementById("s-qris").value.trim(),
         lottieUrl: document.getElementById("s-lottie").value.trim(),
         cloudinaryCloud: document.getElementById("s-cloud").value.trim(),
         cloudinaryPreset: document.getElementById("s-preset").value.trim(),
         heroDesc: document.getElementById("s-desc").value.trim(),
-        instansiList, reasons, updatedAt: new Date().toISOString()
+        logoUrl, qrisUrl, instansiList, reasons, updatedAt: new Date().toISOString()
       }, { merge: true });
-      msg.textContent = "Pengaturan Beranda tersimpan.";
+      msg.textContent = "Tersimpan & langsung sinkron ke index.html!";
     }
 
-    async function loadPrograms() {
-      const snap = await getDocs(collection(db, "programs"));
-      const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      document.getElementById("prog-tbody").innerHTML = rows.length ? rows.map((r) => `
-        <tr><td>${esc(r.category)}</td><td><strong>${esc(r.name)}</strong></td><td>${esc(r.detail)}</td>
-        <td><button type="button" class="btn-danger del-row" data-col="programs" data-id="${esc(r.id)}">Hapus</button></td></tr>
-      `).join("") : '<tr><td colspan="4">Kosong (pakai bawaan di index.html).</td></tr>';
-    }
+    window.startOwnerRealtime = () => {
+      if (started) return;
+      started = true;
 
-    async function loadAlumni() {
-      const snap = await getDocs(collection(db, "alumni"));
-      const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      document.getElementById("alumni-tbody").innerHTML = rows.length ? rows.map((r) => `
-        <tr><td>${esc(r.name)}</td><td>${esc(r.instansi)}</td><td>${esc(r.year)}</td>
-        <td><button type="button" class="btn-danger del-row" data-col="alumni" data-id="${esc(r.id)}">Hapus</button></td></tr>
-      `).join("") : '<tr><td colspan="4">Kosong (pakai bawaan di index.html).</td></tr>';
-    }
+      onSnapshot(siteRef, (snap) => {
+        if (!snap.exists()) { renderInstChips(); return; }
+        currentSite = snap.data();
+        document.getElementById("s-brand").value = currentSite.brandName || "";
+        document.getElementById("s-tagline").value = currentSite.tagline || "";
+        document.getElementById("s-title").value = currentSite.heroTitle || "";
+        document.getElementById("s-lottie").value = currentSite.lottieUrl || "";
+        document.getElementById("s-cloud").value = currentSite.cloudinaryCloud || "";
+        document.getElementById("s-preset").value = currentSite.cloudinaryPreset || "";
+        document.getElementById("s-desc").value = currentSite.heroDesc || "";
+        document.getElementById("s-reasons").value = (currentSite.reasons || []).join("\n");
+        if (Array.isArray(currentSite.instansiList) && currentSite.instansiList.length) instansiList = currentSite.instansiList;
+        renderInstChips();
+      });
 
-    async function loadProducts() {
-      const snap = await getDocs(collection(db, "products"));
-      const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      document.getElementById("prod-tbody").innerHTML = rows.length ? rows.map((r) => `
-        <tr><td><strong>${esc(r.name)}</strong></td><td>${rupiah(r.price)}</td><td>${esc(r.badge || "-")}</td>
-        <td><select class="stock-sel" data-id="${esc(r.id)}">
-          ${["Tersedia","Habis"].map((s) => `<option value="${s}" ${r.stockStatus===s?"selected":""}>${s}</option>`).join("")}
-        </select></td>
-        <td><button type="button" class="btn-danger del-row" data-col="products" data-id="${esc(r.id)}">Hapus</button></td></tr>
-      `).join("") : '<tr><td colspan="5">Belum ada produk.</td></tr>';
-    }
+      onSnapshot(collection(db, "programs"), (snap) => {
+        const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.getElementById("prog-tbody").innerHTML = rows.length ? rows.map((r) => `
+          <tr><td>${esc(r.category)}</td><td><strong>${esc(r.name)}</strong></td><td>${esc(r.detail)}</td>
+          <td><button type="button" class="btn-danger del-row" data-col="programs" data-id="${esc(r.id)}">Hapus</button></td></tr>
+        `).join("") : '<tr><td colspan="4">Kosong.</td></tr>';
+      });
 
-    async function loadOrders() {
-      let snap;
-      try { snap = await getDocs(query(collection(db, "orders"), orderBy("createdAt", "desc"))); }
-      catch { snap = await getDocs(collection(db, "orders")); }
-      const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      document.getElementById("order-tbody").innerHTML = rows.length ? rows.map((r) => {
-        const itemsText = Array.isArray(r.items) ? r.items.map((i) => `${i.qty}x ${i.name}`).join(", ") : (r.productName || "-");
-        return `<tr><td>${esc(r.buyerName)}</td><td>${esc(r.buyerWa)}</td><td>${esc(itemsText)}</td><td>${rupiah(r.total)}</td>
-        <td><select class="order-sel" data-id="${esc(r.id)}">
-          ${["Menunggu Konfirmasi","Lunas","Dikirim","Batal"].map((s) => `<option value="${s}" ${r.status===s?"selected":""}>${s}</option>`).join("")}
-        </select></td>
-        <td><button type="button" class="btn-danger del-row" data-col="orders" data-id="${esc(r.id)}">Hapus</button></td></tr>`;
-      }).join("") : '<tr><td colspan="6">Belum ada order.</td></tr>';
-    }
+      onSnapshot(collection(db, "alumni"), (snap) => {
+        const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.getElementById("alumni-tbody").innerHTML = rows.length ? rows.map((r) => `
+          <tr><td>${esc(r.name)}</td><td>${esc(r.instansi)}</td><td>${esc(r.year)}</td>
+          <td><button type="button" class="btn-danger del-row" data-col="alumni" data-id="${esc(r.id)}">Hapus</button></td></tr>
+        `).join("") : '<tr><td colspan="4">Kosong.</td></tr>';
+      });
 
-    async function loadBinsik() {
-      let snap;
-      try { snap = await getDocs(query(collection(db, "binsik_registrations"), orderBy("createdAt", "desc"))); }
-      catch { snap = await getDocs(collection(db, "binsik_registrations")); }
-      binsikRows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      document.getElementById("binsik-tbody").innerHTML = binsikRows.length ? binsikRows.map((r) => `
-        <tr>
-          <td><strong>${esc(r.nama)}</strong><br><small>${esc(r.ttl || "")}</small></td>
-          <td>${esc(r.asalSekolah || "")}<br><small>${esc(r.hp || "")}</small></td>
-          <td>${esc(r.paket || "")} (${esc(r.ukuranJersey || "")})</td>
-          <td>${esc(r.ortuNama || "")} (${esc(r.ortuHp || "")})<br><small>${r.fotoFormalUrl ? `<a href="${esc(r.fotoFormalUrl)}" target="_blank">Lihat Foto</a>` : "-"}</small></td>
-          <td><select class="binsik-sel" data-id="${esc(r.id)}">
-            ${["Baru","Diproses","Diterima","Selesai"].map((s) => `<option value="${s}" ${r.status===s?"selected":""}>${s}</option>`).join("")}
+      onSnapshot(collection(db, "products"), (snap) => {
+        const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.getElementById("prod-tbody").innerHTML = rows.length ? rows.map((r) => `
+          <tr><td><strong>${esc(r.name)}</strong></td><td>${rupiah(r.price)}</td><td>${esc(r.badge || "-")}</td>
+          <td><select class="stock-sel" data-id="${esc(r.id)}">
+            ${["Tersedia","Habis"].map((s) => `<option value="${s}" ${r.stockStatus===s?"selected":""}>${s}</option>`).join("")}
           </select></td>
-          <td><button type="button" class="btn-danger del-row" data-col="binsik_registrations" data-id="${esc(r.id)}">Hapus</button></td>
-        </tr>
-      `).join("") : '<tr><td colspan="6">Belum ada pendaftar BINSIK.</td></tr>';
-    }
+          <td><button type="button" class="btn-danger del-row" data-col="products" data-id="${esc(r.id)}">Hapus</button></td></tr>
+        `).join("") : '<tr><td colspan="5">Kosong.</td></tr>';
+      });
 
-    async function loadAllOwner() {
-      msg.textContent = "Memuat data...";
-      await Promise.all([loadSite(), loadPrograms(), loadAlumni(), loadProducts(), loadOrders(), loadBinsik()]);
-      msg.textContent = `Selesai • BINSIK: ${binsikRows.length} data.`;
-    }
-    window.loadAllOwner = loadAllOwner;
+      onSnapshot(collection(db, "orders"), (snap) => {
+        const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.getElementById("order-tbody").innerHTML = rows.length ? rows.map((r) => {
+          const itemsText = Array.isArray(r.items) ? r.items.map((i) => `${i.qty}x ${i.name}`).join(", ") : (r.productName || "-");
+          return `<tr><td>${esc(r.buyerName)}</td><td>${esc(r.buyerWa)}</td><td>${esc(itemsText)}</td><td>${rupiah(r.total)}</td>
+          <td><select class="order-sel" data-id="${esc(r.id)}">
+            ${["Menunggu Konfirmasi","Lunas","Dikirim","Batal"].map((s) => `<option value="${s}" ${r.status===s?"selected":""}>${s}</option>`).join("")}
+          </select></td>
+          <td><button type="button" class="btn-danger del-row" data-col="orders" data-id="${esc(r.id)}">Hapus</button></td></tr>`;
+        }).join("") : '<tr><td colspan="6">Kosong.</td></tr>';
+      });
 
-    document.getElementById("reload-all").addEventListener("click", loadAllOwner);
-    document.getElementById("save-site").addEventListener("click", saveSite);
+      onSnapshot(collection(db, "binsik_registrations"), (snap) => {
+        binsikRows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.getElementById("binsik-tbody").innerHTML = binsikRows.length ? binsikRows.map((r) => `
+          <tr>
+            <td><strong>${esc(r.nama)}</strong><br><small>${esc(r.ttl || "")}</small></td>
+            <td>${esc(r.asalSekolah || "")}<br><small>${esc(r.hp || "")}</small></td>
+            <td>${esc(r.paket || "")} (${esc(r.ukuranJersey || "")})</td>
+            <td>${esc(r.ortuNama || "")} (${esc(r.ortuHp || "")})<br><small>${r.fotoFormalUrl ? `<a href="${esc(r.fotoFormalUrl)}" target="_blank">Lihat Foto</a>` : "-"}</small></td>
+            <td><select class="binsik-sel" data-id="${esc(r.id)}">
+              ${["Baru","Diproses","Diterima","Selesai"].map((s) => `<option value="${s}" ${r.status===s?"selected":""}>${s}</option>`).join("")}
+            </select></td>
+            <td><button type="button" class="btn-danger del-row" data-col="binsik_registrations" data-id="${esc(r.id)}">Hapus</button></td>
+          </tr>
+        `).join("") : '<tr><td colspan="6">Kosong.</td></tr>';
+      });
+    };
+
+    document.getElementById("save-site").addEventListener("click", async () => {
+      try {
+        const logoFile = document.getElementById("s-logo-file").files[0];
+        const qrisFile = document.getElementById("s-qris-file").files[0];
+        const logoUrl = logoFile ? await uploadImageGuaranteed(logoFile) : "";
+        const qrisUrl = qrisFile ? await uploadImageGuaranteed(qrisFile) : "";
+        await saveSite(logoUrl, qrisUrl);
+      } catch (e) { msg.textContent = "Gagal: " + (e?.message || e); }
+    });
 
     document.getElementById("add-inst").addEventListener("click", async () => {
       const val = document.getElementById("new-inst").value.trim().toUpperCase();
@@ -374,14 +355,13 @@
         detail: document.getElementById("p-detail").value.trim()
       });
       e.target.reset();
-      await loadPrograms();
+      msg.textContent = "Paket latihan tersimpan realtime.";
     });
 
     document.getElementById("alumni-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const file = document.getElementById("a-file").files[0];
-      const urlInput = document.getElementById("a-photo").value.trim();
-      const photoUrl = await uploadImageSmart(file, urlInput);
+      msg.textContent = "Mengupload foto alumni...";
+      const photoUrl = await uploadImageGuaranteed(document.getElementById("a-file").files[0]);
       await addDoc(collection(db, "alumni"), {
         name: document.getElementById("a-name").value.trim(),
         instansi: document.getElementById("a-inst").value.trim().toUpperCase(),
@@ -389,14 +369,13 @@
         photoUrl
       });
       e.target.reset();
-      await loadAlumni();
+      msg.textContent = "Alumni terupload & tampil realtime!";
     });
 
     document.getElementById("prod-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const file = document.getElementById("pr-file").files[0];
-      const urlInput = document.getElementById("pr-img").value.trim();
-      const imageUrl = await uploadImageSmart(file, urlInput);
+      msg.textContent = "Mengupload foto produk...";
+      const imageUrl = await uploadImageGuaranteed(document.getElementById("pr-file").files[0]);
       await addDoc(collection(db, "products"), {
         name: document.getElementById("pr-name").value.trim(),
         price: Number(document.getElementById("pr-price").value || 0),
@@ -407,7 +386,7 @@
         description: document.getElementById("pr-desc").value.trim()
       });
       e.target.reset();
-      await loadProducts();
+      msg.textContent = "Produk terupload & tampil realtime!";
     });
 
     document.getElementById("owner-panel").addEventListener("change", async (e) => {
@@ -415,14 +394,14 @@
       if (t.classList.contains("stock-sel")) await updateDoc(doc(db, "products", t.dataset.id), { stockStatus: t.value });
       if (t.classList.contains("order-sel")) await updateDoc(doc(db, "orders", t.dataset.id), { status: t.value });
       if (t.classList.contains("binsik-sel")) await updateDoc(doc(db, "binsik_registrations", t.dataset.id), { status: t.value });
-      msg.textContent = "Status diperbarui.";
+      msg.textContent = "Status diperbarui realtime.";
     });
 
     document.getElementById("owner-panel").addEventListener("click", async (e) => {
       const b = e.target.closest(".del-row");
       if (!b || !confirm("Hapus data ini?")) return;
       await deleteDoc(doc(db, b.dataset.col, b.dataset.id));
-      await loadAllOwner();
+      msg.textContent = "Data dihapus realtime.";
     });
 
     const downloadFile = (name, content, type) => {
