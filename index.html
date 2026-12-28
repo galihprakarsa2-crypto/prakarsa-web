@@ -9,13 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --black: #101216;
+      --charcoal: #181c22;
       --white: #ffffff;
-      --paper: #f7f8fa;
-      --black: #111317;
-      --muted: #586270;
-      --gold: #d99b16;
-      --line: #e3e7ee;
-      --shadow: 0 14px 34px rgba(17, 19, 23, 0.08);
+      --paper: #f6f7f9;
+      --muted: #5c6675;
+      --gold: #d9a024;
+      --gold-soft: #f3ca66;
+      --line: #e4e8ef;
+      --shadow: 0 16px 38px rgba(16, 18, 22, 0.08);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -25,15 +27,15 @@
       color: var(--black);
       background-color: var(--white);
       background-image:
-        radial-gradient(rgba(17, 19, 23, 0.07) 1px, transparent 1px),
-        radial-gradient(rgba(217, 155, 22, 0.12) 1px, transparent 1px);
+        radial-gradient(rgba(16, 18, 22, 0.065) 1px, transparent 1px),
+        radial-gradient(rgba(217, 160, 36, 0.11) 1px, transparent 1px);
       background-size: 20px 20px;
       background-position: 0 0, 10px 10px;
       padding-bottom: 112px;
       overflow-x: hidden;
     }
 
-    /* Floating Pill Navbar (5 Menu saja, tanpa Owner) */
+    /* Floating Pill Navbar (5 Menu saja) */
     .pill-wrap {
       position: sticky;
       top: 14px;
@@ -46,11 +48,11 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      background: rgba(17, 19, 23, 0.96);
-      border: 1px solid rgba(217, 155, 22, 0.65);
+      background: rgba(16, 18, 22, 0.96);
+      border: 1px solid rgba(217, 160, 36, 0.65);
       border-radius: 16px;
-      padding: 7px 10px;
-      box-shadow: 0 12px 28px rgba(17, 19, 23, 0.22);
+      padding: 6px 10px;
+      box-shadow: 0 14px 30px rgba(16, 18, 22, 0.22);
       transition: width 0.24s ease, height 0.24s ease, padding 0.24s ease;
       max-width: 100%;
       overflow-x: auto;
@@ -68,7 +70,7 @@
     .pill-nav.compact:focus-within {
       width: auto;
       height: auto;
-      padding: 7px 10px;
+      padding: 6px 10px;
       overflow-x: auto;
     }
     .pill-nav.compact:hover a,
@@ -79,8 +81,8 @@
       color: var(--white);
       text-decoration: none;
       font-size: 12px;
-      font-weight: 600;
-      padding: 7px 10px;
+      font-weight: 500;
+      padding: 7px 11px;
       border-radius: 12px;
       white-space: nowrap;
       display: inline-flex;
@@ -88,16 +90,17 @@
       gap: 6px;
     }
     .pill-nav a:hover, .pill-nav a.active {
-      background: linear-gradient(90deg, var(--gold), #f3c44d);
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
       color: var(--black);
+      font-weight: 700;
     }
 
     .container { max-width: 1080px; margin: 0 auto; padding: 18px 16px; }
     section.block {
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       border: 1px solid var(--line);
       border-radius: 22px;
-      padding: 26px 22px;
+      padding: 28px 22px;
       margin-bottom: 22px;
       box-shadow: var(--shadow);
     }
@@ -114,43 +117,44 @@
       display: inline-block;
       font-family: "Poppins", sans-serif;
       background: var(--black);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      font-size: 11px;
+      color: var(--gold-soft);
+      border: 1px solid rgba(217, 160, 36, 0.7);
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
     }
-    h1, h2, h3 { font-family: "Jost", sans-serif; margin: 0; }
-    h1 { font-size: clamp(32px, 5.2vw, 52px); line-height: 1.02; font-weight: 800; }
-    h2 { font-size: clamp(24px, 3.6vw, 34px); line-height: 1.1; font-weight: 700; margin: 8px 0 10px; }
+    h1, h2, h3 { font-family: "Jost", sans-serif; margin: 0; font-weight: 700; }
+    h1 { font-size: clamp(34px, 5.2vw, 54px); line-height: 1.02; letter-spacing: -0.01em; }
+    h2 { font-size: clamp(24px, 3.4vw, 34px); line-height: 1.12; margin: 8px 0 10px; }
     .gold { color: var(--gold); }
-    .lead { color: var(--muted); line-height: 1.65; margin: 8px 0 0; font-size: 14px; }
-    .word-anim .word { display: inline-block; margin-right: 0.26em; }
+    .lead { color: var(--muted); line-height: 1.65; margin: 8px 0 0; font-size: 14px; font-weight: 400; }
+    .word-anim .word { display: inline-block; margin-right: 0.25em; }
 
     .hero-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; align-items: center; }
     .hero-card {
-      background: var(--paper);
-      border: 1px solid rgba(217, 155, 22, 0.45);
+      background: linear-gradient(160deg, var(--black), var(--charcoal));
+      color: var(--white);
+      border: 1px solid rgba(217, 160, 36, 0.55);
       border-radius: 18px;
       padding: 18px;
     }
     .hero-logo {
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       border-radius: 16px;
       object-fit: cover;
       border: 2px solid var(--gold);
-      background: var(--black);
+      background: var(--white);
     }
     .lottie-box {
       height: 112px;
       margin-top: 12px;
       border-radius: 14px;
-      background: var(--white);
-      border: 1px dashed rgba(217, 155, 22, 0.6);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(217, 160, 36, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -161,18 +165,18 @@
       font-family: "Montserrat", sans-serif;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--black);
-      animation: slowFloat 3.6s ease-in-out infinite;
+      letter-spacing: 0.14em;
+      color: var(--gold-soft);
+      animation: slowFloat 3.8s ease-in-out infinite;
     }
     @keyframes slowFloat {
-      0%, 100% { transform: translateY(0); opacity: 0.78; }
+      0%, 100% { transform: translateY(0); opacity: 0.75; }
       50% { transform: translateY(-4px); opacity: 1; }
     }
 
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; margin-top: 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
-    .reasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
+    .reasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin-top: 14px; }
 
     .item-card {
       background: var(--paper);
@@ -199,17 +203,19 @@
       font-family: "Montserrat", sans-serif;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.12em;
-      color: rgba(255, 255, 255, 0.85);
-      background: rgba(17, 19, 23, 0.6);
-      padding: 2px 7px;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(16, 18, 22, 0.65);
+      padding: 3px 7px;
       border-radius: 6px;
       pointer-events: none;
     }
+    /* Ukuran foto alumni pas & tidak terpotong */
     .alumni-photo-wrap {
       width: 100%;
-      height: 200px;
-      background: #eef1f5;
+      height: 185px;
+      background: var(--white);
+      border: 1px solid var(--line);
       border-radius: 12px;
       display: flex;
       align-items: center;
@@ -237,7 +243,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .chip.active { background: var(--black); color: var(--gold); border-color: var(--gold); }
+    .chip.active { background: var(--black); color: var(--gold-soft); border-color: var(--gold); }
 
     .btn {
       display: inline-flex;
@@ -252,7 +258,7 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      background: linear-gradient(90deg, var(--gold), #f3c44d);
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
       color: var(--black);
     }
     .btn-dark { background: var(--black); color: var(--white); }
@@ -277,7 +283,7 @@
       left: 14px;
       top: 13px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--muted);
       pointer-events: none;
       transition: 0.15s ease;
@@ -289,6 +295,7 @@
     .float-field textarea:not(:placeholder-shown) + label {
       top: 4px;
       font-size: 10px;
+      font-weight: 700;
       color: var(--gold);
     }
     .static-label { display: block; font-size: 12px; font-weight: 700; margin-top: 10px; color: var(--black); }
@@ -297,8 +304,8 @@
     .sr { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .sr.is-visible { opacity: 1; transform: none; }
 
-    /* Cart Bar: Kiri bawah + bisa digeser/kecilkan agar tidak ketiban badge Netlify */
-    .cart-bar {
+    /* Keranjang Shopee ringkas di pojok kiri bawah */
+    .cart-fab {
       position: fixed;
       left: 14px;
       bottom: 14px;
@@ -306,26 +313,38 @@
       background: var(--black);
       color: var(--white);
       border: 1px solid var(--gold);
-      border-radius: 16px;
+      border-radius: 999px;
       padding: 10px 14px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
-      display: flex;
+      box-shadow: 0 12px 26px rgba(16, 18, 22, 0.28);
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      max-width: calc(100vw - 28px);
-      transition: transform 0.2s ease, padding 0.2s ease;
-    }
-    .cart-bar.minimized .cart-info,
-    .cart-bar.minimized #open-checkout { display: none; }
-    .cart-mini-btn {
-      background: #22262e;
-      color: var(--gold);
-      border: 1px solid rgba(217, 155, 22, 0.5);
-      border-radius: 10px;
-      padding: 6px 9px;
-      font-size: 11px;
-      font-weight: 700;
+      gap: 8px;
       cursor: pointer;
+      font-family: "Poppins", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cart-badge {
+      background: var(--gold);
+      color: var(--black);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .cart-drawer {
+      position: fixed;
+      left: 14px;
+      bottom: 66px;
+      z-index: 75;
+      width: min(360px, calc(100vw - 28px));
+      max-height: 72vh;
+      overflow-y: auto;
+      background: var(--white);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(16, 18, 22, 0.28);
     }
 
     .msg { margin-top: 10px; font-size: 13px; font-weight: 600; }
@@ -365,10 +384,10 @@
         </div>
         <div class="hero-card">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img id="brand-logo" class="hero-logo" src="https://placehold.co/120x120/111317/d99b16?text=PS" alt="Logo Prakarsa" />
+            <img id="brand-logo" class="hero-logo" src="https://placehold.co/120x120/101216/d9a024?text=PS" alt="Logo Prakarsa" />
             <div>
               <div id="brand-name" style="font-family:'Jost',sans-serif;font-weight:800;font-size:19px;">PRAKARSA SPORTS</div>
-              <div class="brand-watermark">@prakarsa.wear</div>
+              <div class="brand-watermark" style="color:var(--gold-soft);">@prakarsa.wear</div>
             </div>
           </div>
           <div class="lottie-box" id="lottie-box">
@@ -472,29 +491,31 @@
         <button type="button" class="chip active" data-scat="SEMUA">SEMUA</button>
       </div>
       <div class="grid-3" id="store-list"></div>
-
-      <div id="checkout-panel" class="hidden" style="margin-top:20px;background:var(--paper);border:1px solid var(--gold);border-radius:16px;padding:18px;">
-        <h3>Keranjang &amp; Checkout QRIS</h3>
-        <div id="cart-items"></div>
-        <div class="grid-2">
-          <div class="float-field"><input id="o-nama" placeholder=" " /><label>Nama Pembeli</label></div>
-          <div class="float-field"><input id="o-hp" type="tel" placeholder=" " /><label>Nomor WhatsApp</label></div>
-        </div>
-        <img id="store-qris-img" alt="QRIS Store" class="hidden" style="max-width:200px;border-radius:10px;border:1px solid var(--line);margin-top:12px;" />
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-          <button type="button" class="btn" id="checkout-submit">Buat Pesanan QRIS</button>
-          <button type="button" class="btn btn-ghost" id="cart-clear">Kosongkan Keranjang</button>
-        </div>
-        <div class="msg" id="order-msg"></div>
-      </div>
     </section>
   </div>
 
-  <div class="cart-bar" id="cart-bar">
-    <button type="button" class="cart-mini-btn" id="cart-toggle" title="Kecilkan/Geser">⇄</button>
-    <span class="cart-info">Keranjang: <strong id="cart-count">0</strong> • <strong id="cart-total">Rp 0</strong></span>
-    <button type="button" class="btn" id="open-checkout" style="margin:0;padding:7px 12px;">Checkout</button>
-  </div>
+  <!-- Keranjang Shopee Ringkas (Pojok Kiri Bawah) -->
+  <button type="button" class="cart-fab" id="cart-fab" aria-label="Buka Keranjang">
+    <span>Keranjang</span>
+    <span class="cart-badge" id="cart-count">0</span>
+  </button>
+
+  <aside class="cart-drawer hidden" id="cart-drawer" aria-label="Keranjang & Checkout QRIS">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Keranjang QRIS</strong>
+      <button type="button" class="chip" id="cart-close">Tutup</button>
+    </div>
+    <div id="cart-items" style="margin-top:8px;"></div>
+    <div style="margin-top:10px;font-weight:700;">Total: <span id="cart-total" class="gold">Rp 0</span></div>
+    <div class="float-field"><input id="o-nama" placeholder=" " /><label>Nama Pembeli</label></div>
+    <div class="float-field"><input id="o-hp" type="tel" placeholder=" " /><label>Nomor WhatsApp</label></div>
+    <img id="store-qris-img" alt="QRIS Store" class="hidden" style="max-width:190px;width:100%;border-radius:10px;border:1px solid var(--line);margin-top:10px;" />
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <button type="button" class="btn" id="checkout-submit">Checkout QRIS</button>
+      <button type="button" class="btn btn-ghost" id="cart-clear">Kosongkan</button>
+    </div>
+    <div class="msg" id="order-msg"></div>
+  </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
@@ -532,10 +553,10 @@
       { category: "BERENANG", name: "Berenang Sprint", detail: "Kecepatan 50m–100m & interval anaerob." }
     ];
     const DEFAULT_ALUMNI = [
-      { name: "Alumni IPDN", instansi: "IPDN", year: "2025", photoUrl: "https://placehold.co/320x360/eef1f5/111317?text=IPDN" },
-      { name: "Alumni STAN", instansi: "STAN", year: "2025", photoUrl: "https://placehold.co/320x360/eef1f5/111317?text=STAN" },
-      { name: "Alumni STMKG", instansi: "STMKG", year: "2026", photoUrl: "https://placehold.co/320x360/eef1f5/111317?text=STMKG" },
-      { name: "Alumni STTD", instansi: "STTD", year: "2026", photoUrl: "https://placehold.co/320x360/eef1f5/111317?text=STTD" }
+      { name: "Alumni IPDN", instansi: "IPDN", year: "2025", photoUrl: "https://placehold.co/320x360/eef1f5/101216?text=IPDN" },
+      { name: "Alumni STAN", instansi: "STAN", year: "2025", photoUrl: "https://placehold.co/320x360/eef1f5/101216?text=STAN" },
+      { name: "Alumni STMKG", instansi: "STMKG", year: "2026", photoUrl: "https://placehold.co/320x360/eef1f5/101216?text=STMKG" },
+      { name: "Alumni STTD", instansi: "STTD", year: "2026", photoUrl: "https://placehold.co/320x360/eef1f5/101216?text=STTD" }
     ];
 
     const app = initializeApp(firebaseConfig);
@@ -618,7 +639,7 @@
       document.getElementById("alumni-list").innerHTML = rows.length ? rows.map((a) => `
         <article class="item-card">
           <div class="alumni-photo-wrap">
-            <img src="${esc(a.photoUrl || "https://placehold.co/320x360/eef1f5/111317?text=ALUMNI")}" alt="${esc(a.name)}" loading="lazy" />
+            <img src="${esc(a.photoUrl || "https://placehold.co/320x360/eef1f5/101216?text=ALUMNI")}" alt="${esc(a.name)}" loading="lazy" />
           </div>
           <div>
             <strong>${esc(a.name)}</strong>
@@ -638,7 +659,7 @@
         <article class="item-card">
           <div>
             <div class="prod-img-wrap">
-              <img src="${esc(p.imageUrl || "https://placehold.co/400x300/eef1f5/111317?text=PRAKARSA+WEAR")}" alt="${esc(p.name)}" loading="lazy" />
+              <img src="${esc(p.imageUrl || "https://placehold.co/400x300/eef1f5/101216?text=PRAKARSA+WEAR")}" alt="${esc(p.name)}" loading="lazy" />
               <span class="prod-watermark">@PRAKARSA.WEAR</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
@@ -661,14 +682,13 @@
       document.getElementById("cart-count").textContent = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById("cart-total").textContent = rupiah(cart.reduce((s, i) => s + i.qty * i.price, 0));
       document.getElementById("cart-items").innerHTML = cart.length ? cart.map((i, idx) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;">
           <span>${esc(i.name)} (${i.qty}x)</span>
           <span>${rupiah(i.qty * i.price)} <button type="button" class="chip" data-rm="${idx}">x</button></span>
         </div>
-      `).join("") : '<p class="lead">Keranjang kosong.</p>';
+      `).join("") : '<p class="lead" style="font-size:12px;">Keranjang kosong.</p>';
     }
 
-    // Realtime listeners (onSnapshot)
     const st = document.getElementById("sync-status");
     renderReasons(DEFAULT_REASONS);
     renderPrograms();
@@ -722,9 +742,9 @@
     });
 
     // Events
-    document.getElementById("cart-toggle").addEventListener("click", () => {
-      document.getElementById("cart-bar").classList.toggle("minimized");
-    });
+    const drawer = document.getElementById("cart-drawer");
+    document.getElementById("cart-fab").addEventListener("click", () => drawer.classList.toggle("hidden"));
+    document.getElementById("cart-close").addEventListener("click", () => drawer.classList.add("hidden"));
 
     document.getElementById("program-tabs").addEventListener("click", (e) => {
       const b = e.target.closest(".chip");
@@ -766,13 +786,7 @@
       if (found) found.qty += 1;
       else cart.push({ id: p.id, name: p.name, price: Number(p.price || 0), qty: 1 });
       syncCartUI();
-      document.getElementById("checkout-panel").classList.remove("hidden");
-    });
-
-    document.getElementById("open-checkout").addEventListener("click", () => {
-      const panel = document.getElementById("checkout-panel");
-      panel.classList.remove("hidden");
-      panel.scrollIntoView({ behavior: "smooth" });
+      drawer.classList.remove("hidden");
     });
 
     document.getElementById("cart-items").addEventListener("click", (e) => {
