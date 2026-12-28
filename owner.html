@@ -10,25 +10,28 @@
       font-family: system-ui, -apple-system, sans-serif;
       background: #111315;
       color: #f6f7f9;
-      padding: 24px;
+      padding: 20px;
     }
     .card {
-      max-width: 540px;
-      margin: 0 auto;
+      max-width: 820px;
+      margin: 0 auto 18px;
       background: #1a1e23;
       border: 1px solid #2d343c;
       border-radius: 14px;
-      padding: 24px;
+      padding: 22px;
     }
-    input, button {
-      width: 100%;
+    h1, h2 { margin: 0 0 10px; }
+    h2 { font-size: 19px; color: #f5b942; }
+    p { color: #c7ced6; margin: 6px 0; }
+    input, select, button {
       box-sizing: border-box;
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 10px;
-      margin-top: 10px;
-      font-size: 15px;
+      font-size: 14px;
     }
     input {
+      width: 100%;
+      margin-top: 10px;
       background: #111315;
       color: #fff;
       border: 1px solid #39414b;
@@ -40,40 +43,101 @@
       border: none;
       cursor: pointer;
     }
+    #login-btn { width: 100%; margin-top: 10px; }
     .btn-sec {
       background: #272e36;
       color: #f6f7f9;
       border: 1px solid #3d4752;
     }
+    .btn-danger {
+      background: #3a1d20;
+      color: #ff9b95;
+      border: 1px solid #6b2f35;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
     .hidden { display: none; }
-    .msg { margin-top: 12px; color: #f5b942; font-size: 14px; word-break: break-word; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .msg {
+      margin-top: 12px;
+      color: #f5b942;
+      font-size: 13px;
+      word-break: break-word;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #2d343c;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 620px;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #262c34;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #13171b; color: #f5b942; }
+    select.status-sel {
+      background: #111315;
+      color: #fff;
+      border: 1px solid #39414b;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
     a { color: #9ec5ff; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <section id="login-box">
-      <h2>Login Owner</h2>
-      <p>Masukkan PIN awal untuk membuka panel <strong>prakarsa-web</strong>.</p>
-      <input id="pin-input" type="password" inputmode="numeric" placeholder="Masukkan PIN" />
-      <button id="login-btn" type="button">Masuk</button>
-      <div class="msg" id="login-msg"></div>
-    </section>
-
-    <section id="panel-box" class="hidden">
-      <h2>Dashboard Owner</h2>
-      <p>Project: <strong>prakarsa-web</strong></p>
-
-      <div class="row">
-        <button id="test-write-btn" type="button">Tes Tulis &amp; Baca</button>
-        <button id="test-delete-btn" class="btn-sec" type="button">Hapus Tes</button>
-      </div>
-
-      <div class="msg" id="db-msg">Siap menguji Firestore.</div>
-      <p><a href="/">Kembali ke Halaman Publik</a></p>
-    </section>
+  <main class="card" id="login-box">
+    <h2>Login Owner</h2>
+    <p>Masukkan PIN awal untuk membuka panel <strong>prakarsa-web</strong>.</p>
+    <input id="pin-input" type="password" inputmode="numeric" placeholder="Masukkan PIN" />
+    <button id="login-btn" type="button">Masuk</button>
+    <div class="msg" id="login-msg"></div>
   </main>
+
+  <section class="card hidden" id="panel-box">
+    <h1>Dashboard Owner</h1>
+    <p>Project: <strong>prakarsa-web</strong> • Koleksi: <code>binsik_registrations</code></p>
+
+    <div class="toolbar">
+      <button id="refresh-btn" type="button">Muat Ulang Data</button>
+      <button id="csv-btn" class="btn-sec" type="button">Unduh CSV</button>
+      <button id="test-write-btn" class="btn-sec" type="button">Tes settings/site</button>
+      <button id="test-delete-btn" class="btn-danger" type="button">Hapus Tes</button>
+    </div>
+
+    <div class="msg" id="db-msg">Siap memuat data.</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Program</th>
+            <th>WA</th>
+            <th>Domisili</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="binsik-tbody">
+          <tr><td colspan="6">Belum dimuat.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:16px;"><a href="/">Kembali ke Halaman Publik</a></p>
+  </section>
 
   <script>
     const OWNER_PIN = "2026";
@@ -85,6 +149,7 @@
       if (pinInput.value.trim() === OWNER_PIN) {
         document.getElementById("login-box").classList.add("hidden");
         document.getElementById("panel-box").classList.remove("hidden");
+        window.loadBinsikData?.();
       } else {
         loginMsg.textContent = "PIN salah. Coba lagi.";
       }
@@ -95,10 +160,15 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getFirestore,
+      collection,
+      getDocs,
       doc,
       setDoc,
       getDoc,
-      deleteDoc
+      updateDoc,
+      deleteDoc,
+      query,
+      orderBy
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -114,6 +184,103 @@
     const db = getFirestore(app);
     const testRef = doc(db, "settings", "site");
     const dbMsg = document.getElementById("db-msg");
+    const tbody = document.getElementById("binsik-tbody");
+    let latestRows = [];
+
+    const esc = (str = "") =>
+      String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+
+    async function loadBinsikData() {
+      dbMsg.textContent = "Memuat pendaftar BINSIK...";
+      try {
+        let snap;
+        try {
+          snap = await getDocs(query(collection(db, "binsik_registrations"), orderBy("createdAt", "desc")));
+        } catch {
+          snap = await getDocs(collection(db, "binsik_registrations"));
+        }
+
+        latestRows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (!latestRows.length) {
+          tbody.innerHTML = '<tr><td colspan="6">Belum ada pendaftar BINSIK.</td></tr>';
+          dbMsg.textContent = "Total pendaftar: 0";
+          return;
+        }
+
+        tbody.innerHTML = latestRows.map((r) => `
+          <tr>
+            <td><strong>${esc(r.nama)}</strong><br><small style="color:#9fb0c2;">${esc(r.catatan || "")}</small></td>
+            <td>${esc(r.program)}</td>
+            <td>${esc(r.wa)}</td>
+            <td>${esc(r.domisili)}</td>
+            <td>
+              <select class="status-sel" data-id="${esc(r.id)}">
+                ${["Baru", "Diproses", "Diterima", "Selesai"].map((st) =>
+                  `<option value="${st}" ${r.status === st ? "selected" : ""}>${st}</option>`
+                ).join("")}
+              </select>
+            </td>
+            <td><button class="btn-danger del-btn" data-id="${esc(r.id)}" type="button">Hapus</button></td>
+          </tr>
+        `).join("");
+
+        dbMsg.textContent = `Total pendaftar: ${latestRows.length}`;
+      } catch (err) {
+        dbMsg.textContent = "Gagal memuat: " + (err?.message || err);
+      }
+    }
+
+    window.loadBinsikData = loadBinsikData;
+
+    tbody.addEventListener("change", async (e) => {
+      const sel = e.target.closest(".status-sel");
+      if (!sel) return;
+      try {
+        await updateDoc(doc(db, "binsik_registrations", sel.dataset.id), { status: sel.value });
+        dbMsg.textContent = "Status pendaftar diperbarui.";
+      } catch (err) {
+        dbMsg.textContent = "Gagal update status: " + (err?.message || err);
+      }
+    });
+
+    tbody.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".del-btn");
+      if (!btn) return;
+      if (!confirm("Hapus data pendaftar ini?")) return;
+      try {
+        await deleteDoc(doc(db, "binsik_registrations", btn.dataset.id));
+        dbMsg.textContent = "Data pendaftar dihapus.";
+        await loadBinsikData();
+      } catch (err) {
+        dbMsg.textContent = "Gagal hapus: " + (err?.message || err);
+      }
+    });
+
+    document.getElementById("refresh-btn").addEventListener("click", loadBinsikData);
+
+    document.getElementById("csv-btn").addEventListener("click", () => {
+      if (!latestRows.length) {
+        dbMsg.textContent = "Tidak ada data untuk diunduh.";
+        return;
+      }
+      const headers = ["nama", "program", "wa", "domisili", "status", "catatan", "createdAt"];
+      const csvLines = [
+        headers.join(","),
+        ...latestRows.map((r) =>
+          headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(",")
+        )
+      ];
+      const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rekap-binsik-prakarsa.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      dbMsg.textContent = "File CSV rekap BINSIK diunduh.";
+    });
 
     document.getElementById("test-write-btn").addEventListener("click", async () => {
       dbMsg.textContent = "Menguji tulis & baca...";
