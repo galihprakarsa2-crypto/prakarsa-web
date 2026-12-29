@@ -27,13 +27,20 @@
     .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
     .toolbar button { width:auto; margin-top:0; }
     .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin-top:12px; }
-    table { width:100%; border-collapse:collapse; font-size:12px; min-width:680px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; min-width:700px; }
     th,td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
     th { background:var(--black); color:var(--gold); }
     .msg { margin-top:10px; font-size:13px; font-weight:600; color:var(--gold); word-break:break-word; }
     .err { color:#b91c1c; }
     .hidden { display:none; }
-    @media print { #login-box,button,textarea,input,select { display:none!important; } }
+    #pdf-sheet { display:none; }
+    .pdf-card { border:1px solid #111; border-radius:10px; padding:18px; margin-bottom:18px; page-break-after:always; }
+    .pdf-card img { max-width:160px; max-height:200px; object-fit:contain; border:1px solid #ccc; margin-right:12px; }
+    @media print {
+      body { background:#fff; padding:0; }
+      #login-box, #owner-panel { display:none !important; }
+      #pdf-sheet { display:block !important; }
+    }
   </style>
 </head>
 <body>
@@ -43,7 +50,7 @@
       <p style="color:var(--muted);font-size:13px;">Masuk memakai akun Email &amp; Password Firebase Authentication owner.</p>
       <form id="auth-login-form">
         <label>Email Owner</label>
-        <input id="auth-email" type="email" required autocomplete="username" placeholder="owner@domain.com" />
+        <input id="auth-email" type="email" required autocomplete="username" placeholder="galihprakarsa1@gmail.com" />
         <label>Password</label>
         <input id="auth-pass" type="password" required autocomplete="current-password" placeholder="Masukkan password" />
         <button id="login-btn" type="submit">Masuk Panel Owner</button>
@@ -59,9 +66,9 @@
             <div style="font-size:12px;color:var(--muted);">Project: <strong>prakarsa-web</strong> • Akun: <strong id="owner-email">-</strong></div>
           </div>
           <div class="toolbar">
+            <button type="button" class="btn-dark" id="export-pdf">Save PDF Rapi (1 per 1 + Foto)</button>
             <button type="button" class="btn-ghost" id="export-csv">Save CSV BINSIK</button>
             <button type="button" class="btn-ghost" id="export-json">Save JSON BINSIK</button>
-            <button type="button" class="btn-dark" onclick="window.print()">Cetak / PDF</button>
             <button type="button" class="btn-danger" id="logout-btn">Logout</button>
           </div>
         </div>
@@ -142,15 +149,18 @@
       </section>
 
       <section class="card">
-        <h2>5. Pesanan QRIS</h2>
-        <div class="table-wrap"><table><thead><tr><th>Pembeli</th><th>WA</th><th>Item</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="order-tbody"></tbody></table></div>
+        <h2>5. Pesanan QRIS &amp; Bukti Bayar</h2>
+        <div class="table-wrap"><table><thead><tr><th>Pembeli</th><th>WA</th><th>Item</th><th>Total / Bukti</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="order-tbody"></tbody></table></div>
       </section>
 
       <section class="card">
-        <h2>6. Pendaftar BINSIK</h2>
-        <div class="table-wrap"><table><thead><tr><th>Nama &amp; TTL</th><th>Sekolah / HP</th><th>Paket &amp; Jersey</th><th>Ortu &amp; Foto</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="binsik-tbody"></tbody></table></div>
+        <h2>6. Pendaftar BINSIK &amp; Foto</h2>
+        <div class="table-wrap"><table><thead><tr><th>Nama &amp; TTL</th><th>Sekolah / HP</th><th>Paket &amp; Jersey</th><th>Ortu, Foto &amp; Bukti</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="binsik-tbody"></tbody></table></div>
       </section>
     </div>
+
+    <!-- Area Cetak PDF Rapi (1 pendaftar per halaman) -->
+    <div id="pdf-sheet"></div>
   </div>
 
   <script type="module">
@@ -163,7 +173,7 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDHdV-u5Y8SVONyGnwGrN0DyFamIL3tUbE",
+      apiKey: "AIzaSyDHdV-u5Y8SVONyGnwGrNODyFamIL3",
       authDomain: "prakarsa-web.firebaseapp.com",
       projectId: "prakarsa-web",
       storageBucket: "prakarsa-web.firebasestorage.app",
@@ -306,11 +316,16 @@
         const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         document.getElementById("order-tbody").innerHTML = rows.length ? rows.map((r) => {
           const itemsText = Array.isArray(r.items) ? r.items.map((i) => `${i.qty}x ${i.name}`).join(", ") : (r.productName || "-");
-          return `<tr><td>${esc(r.buyerName)}</td><td>${esc(r.buyerWa)}</td><td>${esc(itemsText)}</td><td>${rupiah(r.total)}</td>
-          <td><select class="order-sel" data-id="${esc(r.id)}">
-            ${["Menunggu Konfirmasi","Lunas","Dikirim","Batal"].map((s) => `<option value="${s}" ${r.status===s?"selected":""}>${s}</option>`).join("")}
-          </select></td>
-          <td><button type="button" class="btn-danger del-row" data-col="orders" data-id="${esc(r.id)}">Hapus</button></td></tr>`;
+          return `<tr>
+            <td>${esc(r.buyerName)}</td>
+            <td>${esc(r.buyerWa)}</td>
+            <td>${esc(itemsText)}</td>
+            <td>${rupiah(r.total)}<br><small>${r.buktiUrl ? `<a href="${esc(r.buktiUrl)}" target="_blank">Lihat Bukti</a>` : "-"}</small></td>
+            <td><select class="order-sel" data-id="${esc(r.id)}">
+              ${["Menunggu Konfirmasi","Lunas","Dikirim","Batal"].map((s) => `<option value="${s}" ${r.status===s?"selected":""}>${s}</option>`).join("")}
+            </select></td>
+            <td><button type="button" class="btn-danger del-row" data-col="orders" data-id="${esc(r.id)}">Hapus</button></td>
+          </tr>`;
         }).join("") : '<tr><td colspan="6">Kosong.</td></tr>';
       }, onErr));
 
@@ -321,7 +336,10 @@
             <td><strong>${esc(r.nama)}</strong><br><small>${esc(r.ttl || "")}</small></td>
             <td>${esc(r.asalSekolah || "")}<br><small>${esc(r.hp || "")}</small></td>
             <td>${esc(r.paket || "")} (${esc(r.ukuranJersey || "")})</td>
-            <td>${esc(r.ortuNama || "")} (${esc(r.ortuHp || "")})<br><small>${r.fotoFormalUrl ? `<a href="${esc(r.fotoFormalUrl)}" target="_blank">Lihat Foto</a>` : "-"}</small></td>
+            <td>${esc(r.ortuNama || "")} (${esc(r.ortuHp || "")})<br>
+              <small>${r.fotoFormalUrl ? `<a href="${esc(r.fotoFormalUrl)}" target="_blank">Foto Formal</a>` : "-"} |
+              ${r.buktiBayarUrl ? `<a href="${esc(r.buktiBayarUrl)}" target="_blank">Bukti QRIS</a>` : "-"}</small>
+            </td>
             <td><select class="binsik-sel" data-id="${esc(r.id)}">
               ${["Baru","Diproses","Diterima","Selesai"].map((s) => `<option value="${s}" ${r.status===s?"selected":""}>${s}</option>`).join("")}
             </select></td>
@@ -450,6 +468,38 @@
       msg.textContent = "Data dihapus realtime.";
     });
 
+    // Save PDF Rapi (1 Pendaftar per Halaman + Foto)
+    document.getElementById("export-pdf").addEventListener("click", () => {
+      const sheet = document.getElementById("pdf-sheet");
+      if (!binsikRows.length) {
+        msg.textContent = "Belum ada data pendaftar BINSIK untuk dicetak PDF.";
+        return;
+      }
+      sheet.innerHTML = binsikRows.map((r, i) => `
+        <div class="pdf-card">
+          <h2 style="font-family:'Jost',sans-serif;margin:0 0 8px;">DATA PENDAFTAR BINSIK #${i + 1} — PRAKARSA SPORTS</h2>
+          <p style="margin:4px 0;"><strong>Nama Lengkap:</strong> ${esc(r.nama)}</p>
+          <p style="margin:4px 0;"><strong>TTL:</strong> ${esc(r.ttl || "-")}</p>
+          <p style="margin:4px 0;"><strong>Asal Sekolah:</strong> ${esc(r.asalSekolah || "-")}</p>
+          <p style="margin:4px 0;"><strong>No Telp/HP:</strong> ${esc(r.hp || "-")}</p>
+          <p style="margin:4px 0;"><strong>Email:</strong> ${esc(r.email || "-")}</p>
+          <p style="margin:4px 0;"><strong>Persiapan Daftar:</strong> ${esc(r.persiapan || "-")}</p>
+          <p style="margin:4px 0;"><strong>Ukuran Jersey:</strong> ${esc(r.ukuranJersey || "-")}</p>
+          <p style="margin:4px 0;"><strong>Paket Dipilih:</strong> ${esc(r.paket || "-")}</p>
+          <hr />
+          <p style="margin:4px 0;"><strong>Orang Tua/Wali:</strong> ${esc(r.ortuNama || "-")} (${esc(r.ortuHubungan || "-")})</p>
+          <p style="margin:4px 0;"><strong>Pekerjaan:</strong> ${esc(r.ortuPekerjaan || "-")}</p>
+          <p style="margin:4px 0;"><strong>No Telp Ortu:</strong> ${esc(r.ortuHp || "-")}</p>
+          <p style="margin:4px 0;"><strong>Status:</strong> ${esc(r.status || "-")}</p>
+          <div style="margin-top:12px;">
+            ${r.fotoFormalUrl ? `<img src="${esc(r.fotoFormalUrl)}" alt="Foto Formal" />` : ""}
+            ${r.buktiBayarUrl ? `<img src="${esc(r.buktiBayarUrl)}" alt="Bukti QRIS" />` : ""}
+          </div>
+        </div>
+      `).join("");
+      window.print();
+    });
+
     const downloadFile = (name, content, type) => {
       const blob = new Blob([content], { type });
       const url = URL.createObjectURL(blob);
@@ -463,7 +513,7 @@
     });
 
     document.getElementById("export-csv").addEventListener("click", () => {
-      const cols = ["nama","ttl","asalSekolah","hp","email","persiapan","ukuranJersey","paket","ortuNama","ortuPekerjaan","ortuHubungan","ortuHp","fotoFormalUrl","status","createdAt"];
+      const cols = ["nama","ttl","asalSekolah","hp","email","persiapan","ukuranJersey","paket","ortuNama","ortuPekerjaan","ortuHubungan","ortuHp","fotoFormalUrl","buktiBayarUrl","status","createdAt"];
       const lines = [cols.join(","), ...binsikRows.map((r) => cols.map((c) => `"${String(r[c]??"").replace(/"/g,'""')}"`).join(","))];
       downloadFile("binsik-prakarsa.csv", lines.join("\n"), "text/csv;charset=utf-8;");
     });
