@@ -35,7 +35,7 @@
       overflow-x: hidden;
     }
 
-    /* Floating Pill Navbar (5 Menu saja) */
+    /* Floating Pill Navbar (5 Menu saja, tanpa Owner) */
     .pill-wrap {
       position: sticky;
       top: 14px;
@@ -96,7 +96,7 @@
     }
 
     .container { max-width: 1080px; margin: 0 auto; padding: 18px 16px; }
-    section.block {
+    section.block, footer.block {
       background: rgba(255, 255, 255, 0.98);
       border: 1px solid var(--line);
       border-radius: 22px;
@@ -242,6 +242,10 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .chip.active { background: var(--black); color: var(--gold-soft); border-color: var(--gold); }
 
@@ -300,11 +304,28 @@
     }
     .static-label { display: block; font-size: 12px; font-weight: 700; margin-top: 10px; color: var(--black); }
 
+    /* Contact Links */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+    .contact-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--black);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .contact-card:hover { border-color: var(--gold); }
+    .contact-card span { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-card strong { font-size: 13px; }
+
     /* Scroll Reveal */
     .sr { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .sr.is-visible { opacity: 1; transform: none; }
 
-    /* Keranjang Shopee ringkas di pojok kiri bawah */
+    /* Keranjang Shopee Ringkas (Pojok Kiri Bawah, aman dari badge Netlify) */
     .cart-fab {
       position: fixed;
       left: 14px;
@@ -338,7 +359,7 @@
       bottom: 66px;
       z-index: 75;
       width: min(360px, calc(100vw - 28px));
-      max-height: 72vh;
+      max-height: 76vh;
       overflow-y: auto;
       background: var(--white);
       border: 1px solid var(--gold);
@@ -347,10 +368,45 @@
       box-shadow: 0 18px 40px rgba(16, 18, 22, 0.28);
     }
 
+    /* Struk Modal ala Alfamart / Indomaret */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 18, 22, 0.72);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .receipt-box {
+      width: min(360px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fffef9;
+      color: #111;
+      border: 2px dashed #111;
+      border-radius: 10px;
+      padding: 18px 16px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .receipt-hr { border: 0; border-top: 1px dashed #111; margin: 10px 0; }
+    .receipt-center { text-align: center; }
+    .receipt-thanks {
+      margin-top: 10px;
+      padding: 8px;
+      background: #f5f5f0;
+      border: 1px dashed #333;
+      text-align: center;
+      font-weight: 700;
+    }
+
     .msg { margin-top: 10px; font-size: 13px; font-weight: 600; }
     .ok { color: #15803d; }
     .err { color: #b91c1c; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
 
     @media (max-width: 780px) { .hero-grid { grid-template-columns: 1fr; } }
   </style>
@@ -474,11 +530,13 @@
           <div>
             <span class="static-label">OPSI PEMBAYARAN MENGGUNAKAN QRIS</span>
             <img id="binsik-qris-img" alt="QRIS BINSIK" class="hidden" style="max-width:190px;border-radius:10px;border:1px solid var(--line);margin-top:8px;" />
-            <p class="lead" id="binsik-qris-note" style="font-size:12px;">Scan QRIS resmi Prakarsa lalu kirim formulir.</p>
+            <span class="static-label" style="margin-top:10px;">Upload Bukti Pembayaran QRIS (Galeri)</span>
+            <input id="b-bukti-file" type="file" accept="image/*" required style="margin-top:6px;" />
+            <p class="lead" style="font-size:12px;">Scan QRIS di atas lalu unggah bukti bayar untuk mendapatkan struk resmi.</p>
           </div>
         </div>
 
-        <button type="submit" class="btn" id="binsik-submit" style="margin-top:18px;">Kirim Pendaftaran BINSIK</button>
+        <button type="submit" class="btn" id="binsik-submit" style="margin-top:18px;">Kirim Pendaftaran &amp; Lihat Struk</button>
         <div class="msg" id="binsik-msg"></div>
       </form>
     </section>
@@ -492,6 +550,38 @@
       </div>
       <div class="grid-3" id="store-list"></div>
     </section>
+
+    <!-- KONTAK RESMI -->
+    <footer id="kontak" class="block sr">
+      <span class="promo-badge">Kontak Resmi</span>
+      <h2 class="word-anim">Terhubung dengan <span class="gold">Prakarsa</span></h2>
+      <div class="contact-grid">
+        <a class="contact-card" href="https://wa.me/6289517925486" target="_blank" rel="noopener">
+          <span>WhatsApp Prakarsa Sports</span>
+          <strong>089517925486</strong>
+        </a>
+        <a class="contact-card" href="mailto:prakarsasports@gmail.com">
+          <span>Email</span>
+          <strong>prakarsasports@gmail.com</strong>
+        </a>
+        <a class="contact-card" href="https://instagram.com/prakarsa.sports" target="_blank" rel="noopener">
+          <span>Instagram Prakarsa Sports</span>
+          <strong>@prakarsa.sports</strong>
+        </a>
+        <a class="contact-card" href="https://tiktok.com/@galihprakarsa" target="_blank" rel="noopener">
+          <span>TikTok</span>
+          <strong>@galihprakarsa</strong>
+        </a>
+        <a class="contact-card" href="https://instagram.com/prakarsa.wear" target="_blank" rel="noopener">
+          <span>Instagram Prakarsa Wear</span>
+          <strong>@prakarsa.wear</strong>
+        </a>
+        <a class="contact-card" href="https://instagram.com/galih.prakarssa" target="_blank" rel="noopener">
+          <span>Instagram Owner</span>
+          <strong>@galih.prakarssa</strong>
+        </a>
+      </div>
+    </footer>
   </div>
 
   <!-- Keranjang Shopee Ringkas (Pojok Kiri Bawah) -->
@@ -510,12 +600,35 @@
     <div class="float-field"><input id="o-nama" placeholder=" " /><label>Nama Pembeli</label></div>
     <div class="float-field"><input id="o-hp" type="tel" placeholder=" " /><label>Nomor WhatsApp</label></div>
     <img id="store-qris-img" alt="QRIS Store" class="hidden" style="max-width:190px;width:100%;border-radius:10px;border:1px solid var(--line);margin-top:10px;" />
+    <span class="static-label">Upload Bukti Pembayaran QRIS (Galeri)</span>
+    <input id="o-bukti-file" type="file" accept="image/*" style="margin-top:6px;width:100%;font-size:12px;" />
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-      <button type="button" class="btn" id="checkout-submit">Checkout QRIS</button>
+      <button type="button" class="btn" id="checkout-submit">Checkout &amp; Lihat Struk</button>
       <button type="button" class="btn btn-ghost" id="cart-clear">Kosongkan</button>
     </div>
     <div class="msg" id="order-msg"></div>
   </aside>
+
+  <!-- Modal Struk ala Alfamart / Indomaret -->
+  <div class="modal-bg hidden" id="receipt-modal" role="dialog" aria-modal="true">
+    <div class="receipt-box">
+      <div class="receipt-center">
+        <strong style="font-size:15px;">PRAKARSA SPORTS &amp; WEAR</strong><br />
+        <span>WA: 089517925486</span><br />
+        <span>IG: @prakarsa.sports / @prakarsa.wear</span>
+      </div>
+      <hr class="receipt-hr" />
+      <div id="receipt-body"></div>
+      <div class="receipt-thanks">
+        TERIMA KASIH<br />
+        MOHON TUNGGU TIM KAMI MENGHUBUNGI ANDA MELALUI WHATSAPP
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;font-family:'Poppins',sans-serif;">
+        <button type="button" class="btn" id="receipt-download" style="flex:1;padding:9px 10px;font-size:12px;">Download Struk (PNG)</button>
+        <button type="button" class="btn btn-dark" id="receipt-close" style="padding:9px 12px;font-size:12px;">Tutup</button>
+      </div>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
@@ -575,6 +688,65 @@
     let activeStoreCat = "SEMUA";
     let cart = JSON.parse(localStorage.getItem("prakarsa_cart") || "[]");
     let lottieAnim = null;
+    let lastReceiptLines = [];
+
+    function showReceipt(title, refCode, rows) {
+      const waktu = new Date().toLocaleString("id-ID");
+      lastReceiptLines = [
+        "PRAKARSA SPORTS & WEAR",
+        "WA: 089517925486",
+        "IG: @prakarsa.sports / @prakarsa.wear",
+        "----------------------------------------",
+        `JENIS : ${title}`,
+        `KODE  : ${refCode}`,
+        `WAKTU : ${waktu}`,
+        "----------------------------------------",
+        ...rows,
+        "----------------------------------------",
+        "METODE: QRIS (BUKTI TERUNGGAH)",
+        "----------------------------------------",
+        "TERIMA KASIH",
+        "MOHON TUNGGU TIM KAMI MENGHUBUNGI",
+        "ANDA MELALUI WHATSAPP"
+      ];
+      document.getElementById("receipt-body").innerHTML =
+        `<div><strong>JENIS :</strong> ${esc(title)}</div>` +
+        `<div><strong>KODE  :</strong> ${esc(refCode)}</div>` +
+        `<div><strong>WAKTU :</strong> ${esc(waktu)}</div>` +
+        `<hr class="receipt-hr" />` +
+        rows.map((r) => `<div>${esc(r)}</div>`).join("") +
+        `<hr class="receipt-hr" /><div><strong>METODE:</strong> QRIS (BUKTI TERUNGGAH)</div>`;
+      document.getElementById("receipt-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("receipt-close").addEventListener("click", () => {
+      document.getElementById("receipt-modal").classList.add("hidden");
+    });
+
+    document.getElementById("receipt-download").addEventListener("click", () => {
+      const canvas = document.createElement("canvas");
+      const w = 640;
+      const lineH = 30;
+      const h = 80 + lastReceiptLines.length * lineH;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fffef9";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 6]);
+      ctx.strokeRect(18, 18, w - 36, h - 36);
+      ctx.fillStyle = "#111";
+      ctx.font = "bold 20px 'Courier New', monospace";
+      lastReceiptLines.forEach((line, idx) => {
+        ctx.fillText(line, 40, 62 + idx * lineH);
+      });
+      const a = document.createElement("a");
+      a.download = `struk-prakarsa-${Date.now()}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
 
     async function uploadImageGuaranteed(file) {
       if (!file) throw new Error("Pilih foto dari galeri.");
@@ -801,15 +973,34 @@
       const msg = document.getElementById("order-msg");
       const nama = document.getElementById("o-nama").value.trim();
       const hp = document.getElementById("o-hp").value.trim();
-      if (!cart.length || !nama || !hp) { msg.textContent = "Lengkapi keranjang, nama, dan WA."; msg.className = "msg err"; return; }
+      const buktiFile = document.getElementById("o-bukti-file").files[0];
+      if (!cart.length || !nama || !hp || !buktiFile) {
+        msg.textContent = "Lengkapi keranjang, nama, WA, dan upload bukti QRIS.";
+        msg.className = "msg err";
+        return;
+      }
+      msg.textContent = "Mengunggah bukti & menyimpan pesanan...";
+      msg.className = "msg";
       try {
-        await addDoc(collection(db, "orders"), {
-          buyerName: nama, buyerWa: hp, items: cart,
-          total: cart.reduce((s, i) => s + i.qty * i.price, 0),
-          paymentMethod: "QRIS", status: "Menunggu Konfirmasi", createdAt: new Date().toISOString()
+        const buktiUrl = await uploadImageGuaranteed(buktiFile);
+        const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+        const snapshotItems = [...cart];
+        const ref = await addDoc(collection(db, "orders"), {
+          buyerName: nama, buyerWa: hp, items: snapshotItems,
+          total, buktiUrl, paymentMethod: "QRIS", status: "Menunggu Konfirmasi",
+          createdAt: new Date().toISOString()
         });
         cart = []; syncCartUI();
-        msg.textContent = "Pesanan QRIS tercatat realtime!"; msg.className = "msg ok";
+        document.getElementById("o-bukti-file").value = "";
+        drawer.classList.add("hidden");
+        msg.textContent = "TERIMA KASIH! Mohon tunggu tim kami menghubungi Anda melalui WhatsApp.";
+        msg.className = "msg ok";
+        showReceipt("OFFICIAL STORE ORDER", ref.id.slice(0, 8).toUpperCase(), [
+          `PEMBELI: ${nama}`,
+          `WA     : ${hp}`,
+          ...snapshotItems.map((i) => `${i.qty}x ${i.name} = ${rupiah(i.qty * i.price)}`),
+          `TOTAL  : ${rupiah(total)}`
+        ]);
       } catch (err) { msg.textContent = "Gagal: " + (err?.message || err); msg.className = "msg err"; }
     });
 
@@ -823,12 +1014,12 @@
       const btn = document.getElementById("binsik-submit");
       const msg = document.getElementById("binsik-msg");
       btn.disabled = true;
-      msg.textContent = "Memproses & mengupload foto galeri...";
+      msg.textContent = "Mengupload foto formal & bukti QRIS...";
       msg.className = "msg";
       try {
-        const file = document.getElementById("b-foto-file").files[0];
-        const fotoFormalUrl = await uploadImageGuaranteed(file);
-        await addDoc(collection(db, "binsik_registrations"), {
+        const fotoFormalUrl = await uploadImageGuaranteed(document.getElementById("b-foto-file").files[0]);
+        const buktiBayarUrl = await uploadImageGuaranteed(document.getElementById("b-bukti-file").files[0]);
+        const payload = {
           nama: document.getElementById("b-nama").value.trim(),
           ttl: document.getElementById("b-ttl").value.trim(),
           asalSekolah: document.getElementById("b-sekolah").value.trim(),
@@ -841,11 +1032,21 @@
           ortuPekerjaan: document.getElementById("b-ortu-kerja").value.trim(),
           ortuHubungan: document.getElementById("b-ortu-hub").value.trim(),
           ortuHp: document.getElementById("b-ortu-hp").value.trim(),
-          fotoFormalUrl, paymentMethod: "QRIS", status: "Baru", createdAt: new Date().toISOString()
-        });
+          fotoFormalUrl, buktiBayarUrl, paymentMethod: "QRIS", status: "Baru",
+          createdAt: new Date().toISOString()
+        };
+        const ref = await addDoc(collection(db, "binsik_registrations"), payload);
         e.target.reset();
         document.getElementById("b-foto-preview-msg").textContent = "Wajib pilih foto dari galeri.";
-        msg.textContent = "Pendaftaran BINSIK & foto berhasil terkirim!"; msg.className = "msg ok";
+        msg.textContent = "TERIMA KASIH! MOHON TUNGGU TIM KAMI MENGHUBUNGI ANDA MELALUI WHATSAPP.";
+        msg.className = "msg ok";
+        showReceipt("PENDAFTARAN BINSIK", ref.id.slice(0, 8).toUpperCase(), [
+          `NAMA   : ${payload.nama}`,
+          `HP     : ${payload.hp}`,
+          `PAKET  : ${payload.paket}`,
+          `JERSEY : ${payload.ukuranJersey}`,
+          `DAFTAR : ${payload.persiapan}`
+        ]);
       } catch (err) {
         msg.textContent = "Gagal kirim: " + (err?.message || err); msg.className = "msg err";
       } finally { btn.disabled = false; }
@@ -854,7 +1055,7 @@
     // Lenis + GSAP per kata + Scroll Reveal + Pill compact
     window.addEventListener("load", () => {
       const nav = document.getElementById("pill-nav");
-      const sections = [...document.querySelectorAll("section.block")];
+      const sections = [...document.querySelectorAll("section.block, footer.block")];
       const navLinks = [...nav.querySelectorAll("a[href^='#']")];
       window.addEventListener("scroll", () => {
         nav.classList.toggle("compact", window.scrollY > 180 && window.innerWidth > 768);
