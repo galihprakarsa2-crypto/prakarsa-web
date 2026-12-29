@@ -31,6 +31,7 @@
     th,td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
     th { background:var(--black); color:var(--gold); }
     .msg { margin-top:10px; font-size:13px; font-weight:600; color:var(--gold); word-break:break-word; }
+    .err { color:#b91c1c; }
     .hidden { display:none; }
     @media print { #login-box,button,textarea,input,select { display:none!important; } }
   </style>
@@ -39,9 +40,14 @@
   <div class="wrap">
     <section class="card" id="login-box">
       <h2>Login Owner — Prakarsa Web</h2>
-      <p style="color:var(--muted);font-size:13px;">Masukkan PIN owner untuk mengedit <code>index.html</code> secara realtime.</p>
-      <input id="pin-input" type="password" inputmode="numeric" placeholder="Masukkan PIN" />
-      <button id="login-btn" type="button">Masuk Panel Owner</button>
+      <p style="color:var(--muted);font-size:13px;">Masuk memakai akun Email &amp; Password Firebase Authentication owner.</p>
+      <form id="auth-login-form">
+        <label>Email Owner</label>
+        <input id="auth-email" type="email" required autocomplete="username" placeholder="owner@domain.com" />
+        <label>Password</label>
+        <input id="auth-pass" type="password" required autocomplete="current-password" placeholder="Masukkan password" />
+        <button id="login-btn" type="submit">Masuk Panel Owner</button>
+      </form>
       <div class="msg" id="login-msg"></div>
     </section>
 
@@ -50,12 +56,13 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
             <h1>Dashboard Owner</h1>
-            <div style="font-size:12px;color:var(--muted);">Project: <strong>prakarsa-web</strong> • Realtime sinkron ke <code>index.html</code></div>
+            <div style="font-size:12px;color:var(--muted);">Project: <strong>prakarsa-web</strong> • Akun: <strong id="owner-email">-</strong></div>
           </div>
           <div class="toolbar">
             <button type="button" class="btn-ghost" id="export-csv">Save CSV BINSIK</button>
             <button type="button" class="btn-ghost" id="export-json">Save JSON BINSIK</button>
             <button type="button" class="btn-dark" onclick="window.print()">Cetak / PDF</button>
+            <button type="button" class="btn-danger" id="logout-btn">Logout</button>
           </div>
         </div>
         <div class="msg" id="owner-msg">Realtime aktif.</div>
@@ -146,21 +153,11 @@
     </div>
   </div>
 
-  <script>
-    const OWNER_PIN = "2026"; // Ganti sebelum rilis publik
-    document.getElementById("login-btn").addEventListener("click", () => {
-      if (document.getElementById("pin-input").value.trim() === OWNER_PIN) {
-        document.getElementById("login-box").classList.add("hidden");
-        document.getElementById("owner-panel").classList.remove("hidden");
-        window.startOwnerRealtime?.();
-      } else {
-        document.getElementById("login-msg").textContent = "PIN salah.";
-      }
-    });
-  </script>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getFirestore, collection, addDoc, doc, setDoc, updateDoc, deleteDoc, onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -175,17 +172,27 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
     const siteRef = doc(db, "settings", "site");
+
+    const loginBox = document.getElementById("login-box");
+    const ownerPanel = document.getElementById("owner-panel");
+    const loginMsg = document.getElementById("login-msg");
     const msg = document.getElementById("owner-msg");
 
     let currentSite = {};
     let instansiList = ["IPDN", "STAN", "STMKG", "STTD"];
     let binsikRows = [];
-    let started = false;
+    let unsubs = [];
 
     const esc = (s = "") => String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+    function stopListeners() {
+      unsubs.forEach((fn) => { try { fn(); } catch {} });
+      unsubs = [];
+    }
 
     async function uploadImageGuaranteed(file) {
       if (!file) return "";
@@ -228,6 +235,7 @@
     }
 
     async function saveSite(logoUrlOverride, qrisUrlOverride) {
+      msg.className = "msg";
       msg.textContent = "Menyimpan realtime...";
       const reasons = document.getElementById("s-reasons").value.split("\n").map((x) => x.trim()).filter(Boolean);
       const logoUrl = logoUrlOverride || currentSite.logoUrl || "";
@@ -245,11 +253,14 @@
       msg.textContent = "Tersimpan & langsung sinkron ke index.html!";
     }
 
-    window.startOwnerRealtime = () => {
-      if (started) return;
-      started = true;
+    function startOwnerRealtime() {
+      stopListeners();
+      const onErr = (e) => {
+        msg.className = "msg err";
+        msg.textContent = "Akses Firestore ditolak/error: " + (e?.message || e);
+      };
 
-      onSnapshot(siteRef, (snap) => {
+      unsubs.push(onSnapshot(siteRef, (snap) => {
         if (!snap.exists()) { renderInstChips(); return; }
         currentSite = snap.data();
         document.getElementById("s-brand").value = currentSite.brandName || "";
@@ -262,25 +273,25 @@
         document.getElementById("s-reasons").value = (currentSite.reasons || []).join("\n");
         if (Array.isArray(currentSite.instansiList) && currentSite.instansiList.length) instansiList = currentSite.instansiList;
         renderInstChips();
-      });
+      }, onErr));
 
-      onSnapshot(collection(db, "programs"), (snap) => {
+      unsubs.push(onSnapshot(collection(db, "programs"), (snap) => {
         const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         document.getElementById("prog-tbody").innerHTML = rows.length ? rows.map((r) => `
           <tr><td>${esc(r.category)}</td><td><strong>${esc(r.name)}</strong></td><td>${esc(r.detail)}</td>
           <td><button type="button" class="btn-danger del-row" data-col="programs" data-id="${esc(r.id)}">Hapus</button></td></tr>
         `).join("") : '<tr><td colspan="4">Kosong.</td></tr>';
-      });
+      }, onErr));
 
-      onSnapshot(collection(db, "alumni"), (snap) => {
+      unsubs.push(onSnapshot(collection(db, "alumni"), (snap) => {
         const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         document.getElementById("alumni-tbody").innerHTML = rows.length ? rows.map((r) => `
           <tr><td>${esc(r.name)}</td><td>${esc(r.instansi)}</td><td>${esc(r.year)}</td>
           <td><button type="button" class="btn-danger del-row" data-col="alumni" data-id="${esc(r.id)}">Hapus</button></td></tr>
         `).join("") : '<tr><td colspan="4">Kosong.</td></tr>';
-      });
+      }, onErr));
 
-      onSnapshot(collection(db, "products"), (snap) => {
+      unsubs.push(onSnapshot(collection(db, "products"), (snap) => {
         const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         document.getElementById("prod-tbody").innerHTML = rows.length ? rows.map((r) => `
           <tr><td><strong>${esc(r.name)}</strong></td><td>${rupiah(r.price)}</td><td>${esc(r.badge || "-")}</td>
@@ -289,9 +300,9 @@
           </select></td>
           <td><button type="button" class="btn-danger del-row" data-col="products" data-id="${esc(r.id)}">Hapus</button></td></tr>
         `).join("") : '<tr><td colspan="5">Kosong.</td></tr>';
-      });
+      }, onErr));
 
-      onSnapshot(collection(db, "orders"), (snap) => {
+      unsubs.push(onSnapshot(collection(db, "orders"), (snap) => {
         const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         document.getElementById("order-tbody").innerHTML = rows.length ? rows.map((r) => {
           const itemsText = Array.isArray(r.items) ? r.items.map((i) => `${i.qty}x ${i.name}`).join(", ") : (r.productName || "-");
@@ -301,9 +312,9 @@
           </select></td>
           <td><button type="button" class="btn-danger del-row" data-col="orders" data-id="${esc(r.id)}">Hapus</button></td></tr>`;
         }).join("") : '<tr><td colspan="6">Kosong.</td></tr>';
-      });
+      }, onErr));
 
-      onSnapshot(collection(db, "binsik_registrations"), (snap) => {
+      unsubs.push(onSnapshot(collection(db, "binsik_registrations"), (snap) => {
         binsikRows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         document.getElementById("binsik-tbody").innerHTML = binsikRows.length ? binsikRows.map((r) => `
           <tr>
@@ -317,8 +328,43 @@
             <td><button type="button" class="btn-danger del-row" data-col="binsik_registrations" data-id="${esc(r.id)}">Hapus</button></td>
           </tr>
         `).join("") : '<tr><td colspan="6">Kosong.</td></tr>';
-      });
-    };
+      }, onErr));
+    }
+
+    document.getElementById("auth-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginMsg.className = "msg";
+      loginMsg.textContent = "Memverifikasi akun...";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("auth-email").value.trim(),
+          document.getElementById("auth-pass").value
+        );
+        loginMsg.textContent = "";
+      } catch (err) {
+        loginMsg.className = "msg err";
+        loginMsg.textContent = "Login gagal: " + (err?.message || err);
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      stopListeners();
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("owner-email").textContent = user.email || user.uid;
+        loginBox.classList.add("hidden");
+        ownerPanel.classList.remove("hidden");
+        startOwnerRealtime();
+      } else {
+        stopListeners();
+        ownerPanel.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+      }
+    });
 
     document.getElementById("save-site").addEventListener("click", async () => {
       try {
@@ -327,7 +373,7 @@
         const logoUrl = logoFile ? await uploadImageGuaranteed(logoFile) : "";
         const qrisUrl = qrisFile ? await uploadImageGuaranteed(qrisFile) : "";
         await saveSite(logoUrl, qrisUrl);
-      } catch (e) { msg.textContent = "Gagal: " + (e?.message || e); }
+      } catch (e) { msg.className = "msg err"; msg.textContent = "Gagal: " + (e?.message || e); }
     });
 
     document.getElementById("add-inst").addEventListener("click", async () => {
@@ -389,7 +435,7 @@
       msg.textContent = "Produk terupload & tampil realtime!";
     });
 
-    document.getElementById("owner-panel").addEventListener("change", async (e) => {
+    ownerPanel.addEventListener("change", async (e) => {
       const t = e.target;
       if (t.classList.contains("stock-sel")) await updateDoc(doc(db, "products", t.dataset.id), { stockStatus: t.value });
       if (t.classList.contains("order-sel")) await updateDoc(doc(db, "orders", t.dataset.id), { status: t.value });
@@ -397,7 +443,7 @@
       msg.textContent = "Status diperbarui realtime.";
     });
 
-    document.getElementById("owner-panel").addEventListener("click", async (e) => {
+    ownerPanel.addEventListener("click", async (e) => {
       const b = e.target.closest(".del-row");
       if (!b || !confirm("Hapus data ini?")) return;
       await deleteDoc(doc(db, b.dataset.col, b.dataset.id));
